@@ -1,18 +1,18 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:81dd8ea09123f0e64537d75678621e25504981023ec3df08934ab06d81d1c967",
+  "pageVersion": "sha256:f89b3ced99b0a078a9d91ef578bdfcd7381e5742363443b7883638fb0c463a4c",
   "claims": [
     {
       "id": "claim_ccc4a13ca9a04d69a38517d217d3b314",
       "statement": "BaseChatModel.stream() and astream() are the primary streaming entry points that yield AIMessageChunk objects incrementally, delegating to model-specific _stream()/_astream() implementations and firing callback events on_llm_new_token and on_llm_end for observability during incremental output delivery.",
       "evidence": [
         {
-          "resource": "repo://libs/core/langchain_core/language_models/chat_models.py#L797-L929",
-          "version": "repo-lines-v1:sha256:06be6d309850084579d5333ee0e4c9e751b652357d5bf39ad736f27c7b78b6c1:eyJzZWxlY3RlZExpbmVDb3VudCI6MTMzLCJmaXJzdFNlbGVjdGVkTGluZUhhc2giOiI2ZDAyZmNjYzVhNWFhZDlkMmZkZjc1NmZjN2ZlNjkzNDBmMWQzNzgwMTc0MDE2NjM4MzI0MGMzZWE2YzFmNDRmIiwibGFzdFNlbGVjdGVkTGluZUhhc2giOiJkY2QzNjk0NWMxOWUwNDMwZjU4OTFkNWM0NDU3MzEyNTlhOWQ4MjJhMjFmYWFiNWNjMjZmNWNlMmE2YjU0YTkzIiwicHJlY2VkaW5nQ29udGV4dExpbmVDb3VudCI6MywicHJlY2VkaW5nQ29udGV4dEhhc2giOiIxYWFjOTNhNjQzOWE2NDQxYTAyMTUwYzIyNmQ4MzdmYTI1YTQ2YzI1YTY3NzkzYjQyYjQ2YTVhMjk0ZjhkZTM4IiwiZm9sbG93aW5nQ29udGV4dExpbmVDb3VudCI6MywiZm9sbG93aW5nQ29udGV4dEhhc2giOiJiNzE4MGY2YWMyMmI1N2I1ZDI1N2FhMWYwMTljNmU2ODhlNjgxMDYxNGI4MTRhNTc4M2ZlOWViMzcyNDVlMzdmIn0"
+          "resource": "repo://libs/core/langchain_core/language_models/chat_models.py#L860-L994",
+          "version": "repo-lines-v1:sha256:9848a6510ec9bbf0dd31609a42dfa6456dc28a01b40621caa90a853203b410f9:eyJzZWxlY3RlZExpbmVDb3VudCI6MTM1LCJmaXJzdFNlbGVjdGVkTGluZUhhc2giOiI2ZDAyZmNjYzVhNWFhZDlkMmZkZjc1NmZjN2ZlNjkzNDBmMWQzNzgwMTc0MDE2NjM4MzI0MGMzZWE2YzFmNDRmIiwibGFzdFNlbGVjdGVkTGluZUhhc2giOiJkY2QzNjk0NWMxOWUwNDMwZjU4OTFkNWM0NDU3MzEyNTlhOWQ4MjJhMjFmYWFiNWNjMjZmNWNlMmE2YjU0YTkzIiwicHJlY2VkaW5nQ29udGV4dExpbmVDb3VudCI6MywicHJlY2VkaW5nQ29udGV4dEhhc2giOiIxYWFjOTNhNjQzOWE2NDQxYTAyMTUwYzIyNmQ4MzdmYTI1YTQ2YzI1YTY3NzkzYjQyYjQ2YTVhMjk0ZjhkZTM4IiwiZm9sbG93aW5nQ29udGV4dExpbmVDb3VudCI6MywiZm9sbG93aW5nQ29udGV4dEhhc2giOiJiNzE4MGY2YWMyMmI1N2I1ZDI1N2FhMWYwMTljNmU2ODhlNjgxMDYxNGI4MTRhNTc4M2ZlOWViMzcyNDVlMzdmIn0"
         },
         {
-          "resource": "repo://libs/core/langchain_core/language_models/chat_models.py#L932-L1068",
-          "version": "repo-lines-v1:sha256:769f8f41feebf6cf87de46cee33c958ee31608710bccc194995004ffd24f491c:eyJzZWxlY3RlZExpbmVDb3VudCI6MTM3LCJmaXJzdFNlbGVjdGVkTGluZUhhc2giOiIzNGU4YzYzMWQ3M2ZkMDAzMjFkNmUyY2IyNzUwZWE2M2VhYmVlOGIzNjc2YmMwYTEzZjMwZmQ1NDY0NjUwM2NiIiwibGFzdFNlbGVjdGVkTGluZUhhc2giOiI1OTA5YTUzYTYxOGQwMjhlMWQzMDAwYzBhN2FiY2VlY2JlNWZiMzdmNGU1MTFlZmU0NjY0M2ZhZDZlNjY4NzJmIiwicHJlY2VkaW5nQ29udGV4dExpbmVDb3VudCI6MywicHJlY2VkaW5nQ29udGV4dEhhc2giOiI3Mjc2ZmE5ODdiZGNkNTJkOTZhNjQ5YjNiNTcyYmRiMjZiOWU5MjcxYTNmMjljZjc0MTI1NDBkNzM1YjJkM2Q0IiwiZm9sbG93aW5nQ29udGV4dExpbmVDb3VudCI6MywiZm9sbG93aW5nQ29udGV4dEhhc2giOiI5ZGYxYTdhNTVlNzBlNDQ2YzhjY2RkYzkxZjRjOWY2ZDg5YTc4ZmVjMDNlZTQyN2U1MTA5MWVkOGRhMmJiYzM5In0"
+          "resource": "repo://libs/core/langchain_core/language_models/chat_models.py#L997-L1135",
+          "version": "repo-lines-v1:sha256:2305a8bf53d9e32d4a2c64198dcaf3838b484c6e47ce6d33e707b473c9e80bae:eyJzZWxlY3RlZExpbmVDb3VudCI6MTM5LCJmaXJzdFNlbGVjdGVkTGluZUhhc2giOiIzNGU4YzYzMWQ3M2ZkMDAzMjFkNmUyY2IyNzUwZWE2M2VhYmVlOGIzNjc2YmMwYTEzZjMwZmQ1NDY0NjUwM2NiIiwibGFzdFNlbGVjdGVkTGluZUhhc2giOiI1OTA5YTUzYTYxOGQwMjhlMWQzMDAwYzBhN2FiY2VlY2JlNWZiMzdmNGU1MTFlZmU0NjY0M2ZhZDZlNjY4NzJmIiwicHJlY2VkaW5nQ29udGV4dExpbmVDb3VudCI6MywicHJlY2VkaW5nQ29udGV4dEhhc2giOiI3Mjc2ZmE5ODdiZGNkNTJkOTZhNjQ5YjNiNTcyYmRiMjZiOWU5MjcxYTNmMjljZjc0MTI1NDBkNzM1YjJkM2Q0IiwiZm9sbG93aW5nQ29udGV4dExpbmVDb3VudCI6MywiZm9sbG93aW5nQ29udGV4dEhhc2giOiI5ZGYxYTdhNTVlNzBlNDQ2YzhjY2RkYzkxZjRjOWY2ZDg5YTc4ZmVjMDNlZTQyN2U1MTA5MWVkOGRhMmJiYzM5In0"
         }
       ]
     },
@@ -91,18 +91,22 @@
       "statement": "Subclass implementations override _stream() or _astream() to produce ChatGenerationChunk objects; optional hooks _stream_chat_model_events() and _astream_chat_model_events() enable native protocol event generation for v3 streaming without intermediate chunk conversion.",
       "evidence": [
         {
-          "resource": "repo://libs/core/langchain_core/language_models/chat_models.py#L686-L735",
-          "version": "repo-lines-v1:sha256:819b91aa1d408a7e2013f3a570caf20354afe0a3227741da2f6ad7eec1168cbf:eyJzZWxlY3RlZExpbmVDb3VudCI6NTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVlZDEzZTU5NTg3Y2QzODI2MGI4MDJjYjFhYzhjYWI5ZGVhZDVjZmRiMzgwZDZjMmQyYWI3NmE2NGM0NTE5ZWMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNhZjg0ZGQ1YWY3MGExNDVkZGFiYjIwMDgxYTRjNjhkNjVhNjYwN2U2Y2NmYTZiZjRjNGI4YWQyZTE2ZjEyNjUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjE4ZTI5YTJkZWZjOTBjNDQzMmM5MmIzNWYxN2NmODMzMjlmZDIxMTRiODZmN2M5ZDUyZTlhYjJjYWU3NTZiYjIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjJmYmUxNDAzNjcwZjU0OWI0ZmJjOWMxZjhiMmQzZDY4NDEyNmQxOTQxZWRkNzhlM2MxMTI2OTIxYmU3ZGIzNWUifQ"
+          "resource": "repo://libs/core/langchain_core/language_models/chat_models.py#L2503-L2560",
+          "version": "repo-lines-v1:sha256:ab92c0c371fb404473eb166fd354db2b2d41f17e8f5abd09bda13bd1cccd72c0:eyJzZWxlY3RlZExpbmVDb3VudCI6NTgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjkzN2Q4Mzk0YzBjZjdhYWJiZTRhODg1YjA1NGE4ODI5YWQ3NGRhYmU1MGVmYzQ5NDg3NWJjZGVmNDQyMTA5YjEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjRlNzE1NTY0MGQ1YmM3OGYzMzcwZWQ3NDRjMTdiYzZjM2E1NDM5ZWNhYmEyMGZhOTRjZjYwYmRkNDliODQ4NmYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjE2ZTIzMzcyZDE1YThiZDk2NTVjZjIxOTkyN2YyZTJmNTgwNzE2MTE3NmJmZDE0NWUxMmRkNDlhZGY0ZDk5NGMifQ"
         },
         {
-          "resource": "repo://libs/core/langchain_core/language_models/chat_models.py#L737-L767",
-          "version": "repo-lines-v1:sha256:6a25963e192e5dacb767eab76053d7e240b0457b66114cd36a3dc574908ec23f:eyJzZWxlY3RlZExpbmVDb3VudCI6MzEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjlhMDA4OTNkZTBmYmUxMTI1MWZkOGM2NmNmYzNlM2VmOTc4NWJhZGNlZWY4ZGU0MTY1ZDk1MWU3ZTJmZjc4N2IiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNhZjg0ZGQ1YWY3MGExNDVkZGFiYjIwMDgxYTRjNjhkNjVhNjYwN2U2Y2NmYTZiZjRjNGI4YWQyZTE2ZjEyNjUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjIzZThjNWJhZmYxMTUzYmNlOWE5OGU0ZjgwMmFhYTYzMzJhZDY4NzE5ODgzZjExMGZhZDgyODk2ZDQ5YzQ5MjkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjIyNjU2NmNmY2I3MmZhM2Q1ZWIyMzQxYTIzMTQ5NWQ0MTE3Y2QwM2EzNDUyMzUxYzljYzA2Y2RhNjU3NGJmYmUifQ"
+          "resource": "repo://libs/core/langchain_core/language_models/chat_models.py#L758-L759",
+          "version": "repo-lines-v1:sha256:8d897c2fa1ce1c9b58325cf225592c86bf0c5ed5312a1edad62dbb2f10269903:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMWVhMjZkZDJiMzc5MDcxZGY1NTUyNDVmMTlhNDZkMzFlODE1NGQxZjIyN2NhYzA1Njg0ZWRiN2IyZTkwN2U0NCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZTE2YTFhZmE3NzhlZjdkZmYyYjNmN2RjMjY1ZThlZGIwYjk0YTk4M2QzODMzZTRkMGRmNjJlYzgyYTEzMzAyMiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZGI0ZDUxMjJhZTdhZGFmZTkxZjU4ZTU4YTY0NDkwZDM5MWZlNmQ3MWNlYjFhMGI0MjA0YWU3MzQwZThhY2VmMCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMzQxZjMwZmYxNjhkNDZhOGU1MjhkOTY1ZWRmNzc2OWZmZWU4M2E3ZWNiMGY1Mjk2NmYzOTUxMmNhODQxN2UwMiJ9"
+        },
+        {
+          "resource": "repo://libs/core/langchain_core/language_models/chat_models.py#L806-L817",
+          "version": "repo-lines-v1:sha256:652eb43304a2de4cf1faca373dce0075382f47b984fbe9d580a943b3f0df9a5f:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImRkMTI4NjJjNTE3MDM2NzdhZDExMWZkMjAzMTJlN2I5M2MxNDU5ZDE1ZjY4MDg4NDZkNmEzMjdmZjNlYmExMGEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU1MDMyZTk2NGQwOTMyMzUxZTVkMTg1MjY5MjgxYjE3MWEzYTA5YjA4YjI4NmU2NjFlYTQ3MDMyM2M4MmViNGQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjRiMjk1MGFiY2Q5YWQwNjUzOGQzNTBiNDk5MmU2YzBmZDFiMmFlODEyMzM3MjAxNTA1M2Q0NjkwNjQxZmEwMWQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUxNDNkMDE5ZjhiZDUwN2Y0OGEwNmI0M2Y5NDUwODQ4YTZlYmQwMWEwMDkzNzYyOGRkNWQwMTZkODk0OTJkZWUifQ"
         }
       ]
     }
   ],
   "verification": {
     "by": "openwiki/0.5.0",
-    "at": "2026-12-07T08:19:44.984Z"
+    "at": "2026-12-09T08:19:29.296Z"
   }
 }

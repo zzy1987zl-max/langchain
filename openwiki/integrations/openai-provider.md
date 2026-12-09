@@ -1,8 +1,8 @@
 ---
 type: "Reference"
 title: "OpenAI Provider: ChatOpenAI Implementation"
-description: "Deep dive into the ChatOpenAI implementation: API client setup, message translation, tool handling, structured output, streaming, and Azure support."
-tags: ["chat-model", "openai", "tool-calling", "structured-output", "vision", "streaming", "partner-pattern", "azure"]
+description: "Deep dive into the ChatOpenAI implementation: API client setup, message translation, tool handling, structured output, streaming, and Azure support. Covers Chat Completions and Responses API routing, vision/audio media, tool binding patterns, and error handling."
+tags: ["chat-model", "openai", "tool-calling", "structured-output", "vision", "streaming", "partner-pattern", "azure", "responses-api"]
 sources:
   - id: openwiki-source-738512768ef81ae009b097ac
     resource: repo://libs/partners/openai/langchain_openai/chat_models/base.py
@@ -10,10 +10,10 @@ sources:
     resource: repo://libs/partners/openai/langchain_openai/decisions/base.py
   - id: openwiki-source-10ac362a71f3f17fa77d5216
     resource: repo://libs/partners/openai/tests/unit_tests/chat_models/test_refusal.py
-generated: { by: "openwiki/0.5.0", at: "2026-12-07T08:19:44.984Z" }
+generated: { by: "openwiki/0.5.0", at: "2026-12-09T08:19:29.296Z" }
 verified:
   - by: openwiki/0.5.0
-    at: 2026-12-07T08:19:44.984Z
+    at: 2026-12-09T08:19:29.296Z
 ---
 
 # OpenAI Provider Implementation
@@ -532,9 +532,9 @@ follow_up = model_with_tools.invoke([
 ])
 ```
 
-### Strict Mode
+### Strict Mode in bind_tools
 
-When `strict=True`, the model output is guaranteed to exactly match the schema:
+The `strict` parameter controls schema validation for tools:
 
 ```python
 model_with_tools = model.bind_tools(
@@ -543,21 +543,35 @@ model_with_tools = model.bind_tools(
 )
 ```
 
-Strict mode:
-- Validates the schema at request time.
-- OpenAI rejects requests with unsupported schema patterns.
-- Model output is validated server-side; parsing errors are API errors.
-- Requires Chat Completions API (structured output) or Responses API; does not work with legacy function calling.
+**Strict mode behavior:**
+- `strict=True`: Model output is guaranteed to exactly match the JSON Schema. Input schema is validated at request time; OpenAI rejects unsupported schema patterns. Server-side validation ensures conformance.
+- `strict=False`: No schema validation. Input schema is not validated, and model output is not validated.
+- `strict=None` (default): For Chat Completions API, `strict` is not passed (OpenAI defaults to `False`). For Responses API, `strict` is set to `False` unless explicitly overridden.
 
-### Response Format with Tools
-
-When providing `response_format` along with tools, the Chat Completions API requires all function tools to be strict:
+**Important interaction with response_format:**
+When `response_format` is provided via the **Chat Completions API**, all function tools are automatically set to `strict=True` unless you explicitly pass `strict=False`. The **Responses API** does not require this automatic strictification.
 
 ```python
+# Chat Completions API: strict is auto-set to True
 model_with_format = model.bind_tools(
     [WeatherInput],
-    response_format={"type": "json_schema", "json_schema": {...}},
-    strict=True  # Implicit when response_format is provided
+    response_format={"type": "json_schema", "json_schema": {...}}
+    # strict defaults to True here (unless use_responses_api=True)
+)
+
+# Explicit control
+model_with_format = model.bind_tools(
+    [WeatherInput],
+    response_format={...},
+    strict=False  # Explicitly disable, overrides auto-strict
+)
+
+# Responses API: response_format doesn't force strict
+model = ChatOpenAI(use_responses_api=True)
+model_with_format = model.bind_tools(
+    [WeatherInput],
+    response_format={...},
+    strict=None  # Can be None, True, or False as needed
 )
 ```
 
@@ -600,14 +614,18 @@ joke = structured_model.invoke("Tell me a joke about cats")
 ```
 
 **Characteristics:**
-- Works with older models (GPT-3.5+).
-- Less strict; schema is guidance, not a guarantee.
-- Uses `bind_tools()` internally with `tool_choice=<schema_name>` and `parallel_tool_calls=False`, then parses the tool call with `PydanticToolsParser` or `JsonOutputKeyToolsParser`.
-- Supports Pydantic V1 and V2.
+- **Model compatibility**: Works with GPT-3.5 and all newer models.
+- **Schema strictness**: Less strict; schema is guidance, not a guarantee.
+- **Implementation**: Uses `bind_tools()` internally with:
+  - `tool_choice=<schema_name>` (forces the schema to be "called")
+  - `parallel_tool_calls=False` (single tool call)
+  - Then parses with `PydanticToolsParser` (Pydantic schemas) or `JsonOutputKeyToolsParser` (dict schemas)
+- **Pydantic support**: Both V1 and V2 (auto-detects and handles V1).
+- **Validation**: Client-side parsing after model returns tool call; no server-side schema validation.
 
 **2. JSON Schema (Recommended for Structured Output)**
 
-Uses OpenAI's Structured Output API for guaranteed schema conformance via `response_format`:
+Uses OpenAI's Structured Output API for guaranteed schema conformance:
 
 ```python
 structured_model = model.with_structured_output(
@@ -620,12 +638,20 @@ print(joke.setup)  # Returns Pydantic instance
 ```
 
 **Characteristics:**
-- Guarantees schema conformance (OpenAI validates model output on the server).
-- Requires a model supporting structured output (GPT-4 Turbo+, GPT-4o, gpt-5.x, o-series).
-- Supports both Pydantic V2 and JSON schemas; Pydantic V1 models are auto-converted to `function_calling` with a warning.
-- When `strict=True`, input schema is validated and model output is validated server-side.
-- Supports `tools` parameter (requires `strict=True` and `include_raw=True`) to allow tool invocation alongside structured output.
-- Applies `_oai_structured_outputs_parser()` to extract and parse the structured output from the response.
+- **Schema guarantee**: OpenAI validates model output server-side; guaranteed conformance.
+- **Model requirement**: Requires models supporting Structured Outputs: GPT-4 Turbo+, GPT-4o, GPT-4o mini, GPT-5.x, o-series models.
+- **Pydantic V1 handling**: Automatically downgraded to `function_calling` with a warning (V1 not supported by API).
+- **Incompatible models**: Models like gpt-3.5-turbo, gpt-4, gpt-4-turbo automatically fall back to `function_calling` with a warning.
+- **Strict parameter**:
+  - `strict=True`: Input schema validated against [OpenAI spec](https://platform.openai.com/docs/guides/structured-outputs/supported-schemas); model output validated server-side.
+  - `strict=False`: No schema validation.
+  - `strict=None`: Not passed to API; Responses API applies `strict=False` by default.
+- **Tool invocation** (`tools` parameter):
+  - Only available with `method="json_schema"`, `strict=True`, and `include_raw=True`.
+  - Allows the model to call tools **or** return structured output.
+  - If model calls a tool, `raw.tool_calls` is populated and `parsed` is `None`.
+  - If model returns structured output, `parsed` contains the parsed schema and `tool_calls` is empty.
+- **Parsing**: Uses `_oai_structured_outputs_parser()` to extract structured output from response.
 
 **3. JSON Mode**
 
@@ -641,11 +667,12 @@ joke = structured_model.invoke("Tell me a joke and format as JSON")
 ```
 
 **Characteristics:**
-- Simplest; just ensures output is `{"type": "json_object"}`, no schema enforcement.
-- Works with most models.
-- Requires explicit prompt instructions to format correctly.
-- No guarantee the JSON will match the schema (client-side parsing only).
-- Cannot use `strict` parameter with `json_mode` (raises ValueError).
+- **Simplicity**: Sets `response_format={"type": "json_object"}` only; no schema is passed to the model.
+- **Model compatibility**: Works with all OpenAI models supporting JSON mode.
+- **Schema enforcement**: None; output is just valid JSON, no schema validation.
+- **Prompt responsibility**: Requires explicit instructions in the prompt to format output correctly.
+- **Parsing**: Client-side only; model doesn't validate structure, so parsing can fail.
+- **Strict parameter**: Not supported with `json_mode`; raises `ValueError` if passed.
 
 ### Include Raw Output
 
@@ -669,9 +696,9 @@ When `include_raw=True`, returns a dict with:
 - `"parsed"`: The parsed schema instance (or `None` if parsing failed).
 - `"parsing_error"`: The exception (if any) during parsing.
 
-### Tools with Structured Output
+### Tools with Structured Output (JSON Schema Only)
 
-When using `json_schema` method with `strict=True`, additional tools can be bound:
+When using `method="json_schema"` with `strict=True` and `include_raw=True`, additional tools can be bound to allow the model to choose between invoking tools or returning structured output:
 
 ```python
 def get_weather(location: str) -> str:
@@ -687,9 +714,20 @@ structured_model = model.with_structured_output(
 )
 
 result = structured_model.invoke("Tell a joke or get the weather in Boston")
-# If model chooses tool: raw.tool_calls = [ToolCall(...)], parsed = None
-# If model chooses structured: raw.tool_calls = [], parsed = Joke(...)
+# If model chooses tool: 
+#   raw.tool_calls = [ToolCall(name="get_weather", args={...}, id="...")]
+#   parsed = None
+# If model chooses structured output: 
+#   raw.tool_calls = []
+#   parsed = Joke(setup="...", punchline="...", rating=8)
 ```
+
+**Key constraints:**
+- Only supported with `method="json_schema"` (not `function_calling` or `json_mode`).
+- Requires `strict=True` for schema validation.
+- Requires `include_raw=True` to distinguish between tool calls and structured output in results.
+- Tools are converted to OpenAI format via `convert_to_openai_tool(tool, strict=strict)`.
+- Not available with `method="function_calling"` (which already constrains to a single tool).
 
 ## Streaming Implementation
 
@@ -866,40 +904,53 @@ except openai.APIError as e:
 
 OpenAI provides two generation APIs:
 
-1. **Chat Completions API** (`/v1/chat/completions`): Traditional chat interface.
-2. **Responses API** (`/v1/responses`): Advanced features (reasoning, vision, mid-conversation tools, conversation state).
+1. **Chat Completions API** (`/v1/chat/completions`): Traditional chat interface, optimized for most chat scenarios.
+2. **Responses API** (`/v1/responses`): Advanced features including reasoning, enhanced vision, mid-conversation tools, and conversation state management.
 
-The model automatically routes requests:
+The model automatically routes requests based on model capabilities, explicit configuration, and advanced parameter usage:
 
 ```python
 def _use_responses_api(self, payload: dict) -> bool:
     """Determine if Responses API should be used."""
-    # Routes based on:
-    # 1. Explicit use_responses_api=True/False
-    # 2. Model name (gpt-5+, codex models prefer Responses)
-    # 3. Parameters like 'reasoning', 'include', 'store', 'truncation'
-    # 4. OpenAI profile data
+    if isinstance(self.use_responses_api, bool):
+        return self.use_responses_api  # Explicit override
+    # Routes to Responses API when:
+    # 1. output_version == "responses/v1"
+    # 2. Advanced parameters present: context_management, include, reasoning, truncation
+    # 3. use_previous_response_id is set
+    # 4. Model prefers Responses API (gpt-5-pro, gpt-5.x-pro series, codex models)
+    # 5. GPT-6 models with tools parameter
+    # 6. Payload contains tools marked as built-in (from Responses API schema)
+    return _use_responses_api(payload)
 ```
 
-**Responses API is used when:**
-- Model is GPT-5 series or "codex" series.
-- `use_responses_api=True` is set.
-- Advanced parameters (`reasoning`, `context_management`, `include`, `truncation`, `store`) are specified.
-- Configuration explicitly requires it.
+**Responses API is preferred for:**
+- **Model series**: GPT-5-pro, GPT-5.2-pro, GPT-5.4-pro, GPT-5.5-pro, GPT-5.6-sol, GPT-6, and "codex" models.
+- **Advanced parameters**: `reasoning`, `context_management`, `include`, `truncation`, `store`, or `previous_response_id`.
+- **Configuration**: `output_version="responses/v1"` or explicit `use_responses_api=True`.
 
 **Chat Completions API is default for:**
-- GPT-4, GPT-4o, and older models.
-- Basic chat scenarios.
+- GPT-4, GPT-4o, GPT-3.5, and other standard models.
+- Basic chat without advanced features.
+- Backward compatibility scenarios.
 
-Manual override:
+**Manual override:**
 
 ```python
-# Force Chat Completions API
+# Force Chat Completions API (even for models that might prefer Responses)
 model = ChatOpenAI(model="gpt-6", use_responses_api=False)
 
-# Force Responses API
-model = ChatOpenAI(model="gpt-3.5-turbo", use_responses_api=True)
+# Force Responses API (for models that default to Chat Completions)
+model = ChatOpenAI(model="gpt-4o", use_responses_api=True, output_version="responses/v1")
 ```
+
+**Routing precedence** (from `_use_responses_api` method):
+1. If `use_responses_api` is explicitly `bool` (True/False), use that value.
+2. If `output_version == "responses/v1"`, use Responses API.
+3. If advanced parameters are present, use Responses API.
+4. If model is in Responses-preferred list, use Responses API.
+5. If GPT-6 and tools are present, use Responses API.
+6. Otherwise, check payload for built-in tools or other Responses-only arguments.
 
 ## Refusal Handling
 

@@ -4,6 +4,10 @@ title: "Chat Model Interface and Lifecycle"
 description: "Document BaseChatModel protocol, input/output handling, streaming, and integration points with callbacks and model profiling. Covers the init_chat_model() factory, provider registry, and model instantiation."
 tags: [chat-models, llm-integration, streaming, structured-output, model-capabilities, model-initialization]
 sources:
+  - id: openwiki-source-082de992161c42ff19186b3a
+    resource: repo://libs/core/langchain_core/exceptions.py
+  - id: openwiki-source-a702d4b2162ddc17e6bee5fd
+    resource: repo://libs/core/langchain_core/language_models/_finish_reason.py
   - id: openwiki-source-132f3183693cd9cf79d029a5
     resource: repo://libs/core/langchain_core/language_models/base.py
   - id: openwiki-source-5f8bc32563177d89fbab9b2f
@@ -12,12 +16,16 @@ sources:
     resource: repo://libs/core/langchain_core/language_models/chat_models.py
   - id: openwiki-source-a0aef6917b7e1f4a06e6db95
     resource: repo://libs/core/langchain_core/language_models/model_profile.py
+  - id: openwiki-source-1bb8b525d4ce75aeb102a88d
+    resource: repo://libs/core/tests/unit_tests/language_models/chat_models/test_cancellation.py
+  - id: openwiki-source-8b8eb41007333dc8fc2185c7
+    resource: repo://libs/core/tests/unit_tests/language_models/test_incomplete_stream.py
   - id: openwiki-source-c479d4fffee5cf62576699e4
     resource: repo://libs/langchain_v1/langchain/chat_models/base.py
-generated: { by: "openwiki/0.5.0", at: "2026-12-02T08:22:09.653Z" }
+generated: { by: "openwiki/0.5.0", at: "2026-12-09T08:19:29.296Z" }
 verified:
   - by: openwiki/0.5.0
-    at: 2026-12-07T08:19:44.984Z
+    at: 2026-12-09T08:19:29.296Z
 ---
 
 ## Overview
@@ -70,7 +78,7 @@ def invoke(
 - Extracts and returns the first generation's message
 - Propagates `run_id`, callbacks, tags, and metadata from config
 
-**`stream`** (`repo://libs/core/langchain_core/language_models/chat_models.py#L781-L914`) yields `AIMessageChunk` objects as they arrive:
+**`stream`** (`repo://libs/core/langchain_core/language_models/chat_models.py#L860-L994`) yields `AIMessageChunk` objects as they arrive:
 
 ```python
 def stream(
@@ -90,6 +98,7 @@ def stream(
 - Applies rate limiting if configured
 - Normalizes messages and handles streaming-specific output formatting (e.g., `output_version="v1"`)
 - Yields a final empty chunk with `chunk_position="last"` when streaming completes
+- Validates that streams with `require_finish_signal=True` end with a finish signal (finish_reason, normalized_finish_reason, or finish_state in response_metadata)
 
 ### Asynchronous Methods
 
@@ -109,7 +118,7 @@ async def ainvoke(
 - Awaits `agenerate_prompt`
 - Otherwise mirrors `invoke` behavior
 
-**`astream`** (`repo://libs/core/langchain_core/language_models/chat_models.py#L916-L1053`) is the async streaming variant:
+**`astream`** (`repo://libs/core/langchain_core/language_models/chat_models.py#L997-L1135`) is the async streaming variant:
 
 ```python
 async def astream(
@@ -129,7 +138,7 @@ async def astream(
 
 ### Stream Decision Logic
 
-**`_should_stream()`** (`repo://libs/core/langchain_core/language_models/chat_models.py#L601-L637`) determines whether to use the streaming code path:
+**`_should_stream()`** (`repo://libs/core/langchain_core/language_models/chat_models.py#L676-L732`) determines whether to use the streaming code path:
 
 ```python
 def _should_stream(
@@ -157,7 +166,7 @@ Returns `False` (fallback to non-streaming) if:
 
 ### Stream Implementation Methods
 
-**`_stream()`** (`repo://libs/core/langchain_core/language_models/chat_models.py#L2327-L2345`) is the sync streaming hook (optional override):
+**`_stream()`** (`repo://libs/core/langchain_core/language_models/chat_models.py#L2504-L2522`) is the sync streaming hook (optional override):
 
 ```python
 def _stream(
@@ -173,7 +182,7 @@ def _stream(
 - Default raises `NotImplementedError` (fallback to `_generate`)
 - Receives run_manager for per-token callbacks
 
-**`_astream()`** (`repo://libs/core/langchain_core/language_models/chat_models.py#L2347-L2383`) is the async streaming hook (optional override):
+**`_astream()`** (`repo://libs/core/langchain_core/language_models/chat_models.py#L2524-L2560`) is the async streaming hook (optional override):
 
 ```python
 async def _astream(
@@ -218,7 +227,7 @@ Each projection can be iterated for deltas or awaited/drained for the final valu
 
 ### Core Generation Methods
 
-**`_generate()`** (`repo://libs/core/langchain_core/language_models/chat_models.py#L2280-L2298`) is the **required abstract method** all subclasses must implement:
+**`_generate()`** (`repo://libs/core/langchain_core/language_models/chat_models.py#L2457-L2475`) is the **required abstract method** all subclasses must implement:
 
 ```python
 @abstractmethod
@@ -236,7 +245,7 @@ def _generate(
 - Must handle errors internally or propagate them
 - Receives normalized messages and a run manager for callbacks
 
-**`_agenerate()`** (`repo://libs/core/langchain_core/language_models/chat_models.py#L2300-L2325`) is the optional async override:
+**`_agenerate()`** (`repo://libs/core/langchain_core/language_models/chat_models.py#L2477-L2502`) is the optional async override:
 
 ```python
 async def _agenerate(
@@ -253,7 +262,7 @@ async def _agenerate(
 
 ### Cached Generation
 
-**`_generate_with_cache()`** and **`_agenerate_with_cache()`** (located at `repo://libs/core/langchain_core/language_models/chat_models.py#L1956-L2277`) wrap the core methods with:
+**`_generate_with_cache()`** and **`_agenerate_with_cache()`** (located at `repo://libs/core/langchain_core/language_models/chat_models.py#L2116-L2277`) wrap the core methods with:
 
 1. **Prompt caching**: Checks if `self.cache` or global `get_llm_cache()` has cached results for the input
 2. **Cache hits**: Returns cached generations and replays them as v2 events if a v2 handler is attached (via `_replay_v2_events_for_cache_hit`)
@@ -281,9 +290,73 @@ Returns an `LLMResult` with generations grouped by input prompt and combined llm
 Stream and generate methods normalize messages via `_normalize_messages()` before passing to `_stream()` or `_generate()`. Each streamed chunk and final message receive a unique ID (derived from run_id) via `message.id` assignment for tracing:
 
 - If the chunk message already has an `id` from the provider, that is preserved as the `provider_id`
-- Otherwise, the `id` is set to `{LC_ID_PREFIX}-{run_manager.run_id}` (formatted at `repo://libs/core/langchain_core/language_models/chat_models.py#L844-L852`)
-- A final empty chunk with `chunk_position="last"` is emitted when streaming completes (at `repo://libs/core/langchain_core/language_models/chat_models.py#L872-L890`)
+- Otherwise, the `id` is set to `{LC_ID_PREFIX}-{run_manager.run_id}` (formatted at `repo://libs/core/langchain_core/language_models/chat_models.py#L921-L931`)
+- A final empty chunk with `chunk_position="last"` is emitted when streaming completes (at `repo://libs/core/langchain_core/language_models/chat_models.py#L952-L971`)
 - Each chunk's `response_metadata` is populated via `_gen_info_and_msg_metadata()`, merging generation_info and message.response_metadata
+
+## Finish Signal and Stream Validation
+
+Chat models validate stream completion using **finish signals** to detect incomplete responses. These are provider-specific fields in `response_metadata` that indicate completion:
+
+**Finish Signal Fields** (`repo://libs/core/langchain_core/language_models/_finish_reason.py`):
+- **`finish_reason`**: Raw provider value (e.g., `"stop"`, `"max_tokens"`, `"content_filter"`)
+- **`normalized_finish_reason`**: Provider-agnostic mapping (e.g., normalized `"stop"`, `"length"`, `"refusal"`, `"tool_call"`)
+- **`finish_state`**: Additional state if set by provider
+
+**Validation Methods**:
+
+**`_requires_finish_signal()`** (`repo://libs/core/langchain_core/language_models/chat_models.py#L618-L624`) determines if the model requires a finish signal:
+
+```python
+def _requires_finish_signal(self) -> bool:
+    """Return whether a stream must end with a finish signal."""
+    return bool(self.require_finish_signal)
+```
+
+- Integrations override to enforce `self.require_finish_signal is not False` (default to on unless explicitly disabled)
+- When enabled, streams that complete without any finish field raise `IncompleteStreamError`
+
+**`_raise_if_stream_incomplete()`** (`repo://libs/core/langchain_core/language_models/chat_models.py#L626-L633`) checks chunks after non-streaming generation:
+
+```python
+def _raise_if_stream_incomplete(self, chunks: list[ChatGenerationChunk]) -> None:
+    """Raise IncompleteStreamError if no chunk carried a finish signal."""
+    if not chunks or not self._requires_finish_signal():
+        return
+    if any(_has_finish_signal(c.message.response_metadata) for c in chunks):
+        return
+    partial = merge_chat_generation_chunks(chunks)
+    raise self._incomplete_stream_error(partial.message if partial else None)
+```
+
+**`_raise_if_finish_event_incomplete()`** (`repo://libs/core/langchain_core/language_models/chat_models.py#L635-L640`) checks v2 protocol `message-finish` events:
+
+```python
+def _raise_if_finish_event_incomplete(self, event: MessageFinishData) -> None:
+    """Raise IncompleteStreamError if a message-finish event has no reason."""
+    if self._requires_finish_signal() and not _has_finish_signal(event):
+        raise self._incomplete_stream_error()
+```
+
+**`_incomplete_stream_error()`** (`repo://libs/core/langchain_core/language_models/chat_models.py#L642-L650`) constructs `IncompleteStreamError`:
+
+```python
+def _incomplete_stream_error(
+    self, raw_message: BaseMessage | None = None
+) -> IncompleteStreamError:
+    return IncompleteStreamError(
+        f"{type(self).__name__} stream ended without a finish signal, so "
+        "the response may be incomplete. If this model doesn't send a "
+        "finish reason, set `require_finish_signal=False`.",
+        raw_message=raw_message,
+    )
+```
+
+**IncompleteStreamError** (`repo://libs/core/langchain_core/exceptions.py#L207-L237`):
+- Raised when a streamed response closes without a finish signal (e.g., connection drop, early termination)
+- Carries optional `raw_message` field containing the partial assembled message
+- Marked as retryable (`is_retryable = True`)
+- Error message guides users to disable the check if their model doesn't send finish signals
 
 ## Callback Lifecycle
 
@@ -297,13 +370,13 @@ Chat models emit callbacks throughout execution. The key events are:
    - Fires when `invoke`, `stream`, or `generate` begins
    - Receives serialized model config, formatted input messages, invocation params, and batch size
    - Returns run manager(s) bound to the operation
-   - Emitted at `repo://libs/core/langchain_core/language_models/chat_models.py#L827-L835` in stream and similar locations in other methods
+   - Emitted at `repo://libs/core/langchain_core/language_models/chat_models.py#L906-L914` in stream and similar locations in other methods
    
 2. **`on_llm_new_token`** (streaming only):
    - Fires once per streamed token/chunk
    - Receives token string and `ChatGenerationChunk` metadata
    - Allows real-time output capture
-   - Called at `repo://libs/core/langchain_core/language_models/chat_models.py#L867` and `#L1008`
+   - Called at `repo://libs/core/langchain_core/language_models/chat_models.py#L946` and `#L1089`
 
 3. **`on_llm_end`**:
    - Fires when generation completes successfully
@@ -340,7 +413,7 @@ Inheritable metadata and LangSmith params are extracted via `_get_invocation_par
 
 ### with_structured_output()
 
-**Location**: `repo://libs/core/langchain_core/language_models/chat_models.py#L2428-L2611`
+**Location**: `repo://libs/core/langchain_core/language_models/chat_models.py#L2612-L2731`
 
 `with_structured_output()` wraps a chat model to constrain output to a specified schema:
 
@@ -367,7 +440,7 @@ def with_structured_output(
 
 ### bind_tools()
 
-**Location**: `repo://libs/core/langchain_core/language_models/chat_models.py#L2409-L2426`
+**Location**: `repo://libs/core/langchain_core/language_models/chat_models.py#L2585-L2610`
 
 ```python
 def bind_tools(
@@ -658,6 +731,12 @@ class BaseChatModel(BaseLanguageModel[AIMessage], ABC):
     profile: ModelProfile | None = Field(default=None, exclude=True)
     # Capability metadata (auto-loaded if not provided)
     
+    require_finish_signal: bool | None = None
+    # Whether streams must end with a finish signal (finish_reason, 
+    # normalized_finish_reason, or finish_state in response_metadata).
+    # None/False: finish signal not required
+    # True: raise IncompleteStreamError if missing
+    
     cache: BaseCache | None = None  # Inherited from BaseLanguageModel
     callbacks: list[BaseCallbackHandler] | None = None
     verbose: bool = False
@@ -872,3 +951,5 @@ result = executor.invoke(
 9. **Provider isolation**: Each provider integration is independently installed and loaded; missing packages are reported with clear `pip install` instructions.
 
 10. **Configurable deferred binding**: Declarative methods (`bind_tools`, `with_structured_output`) on configurable models queue operations and apply them at instantiation time, ensuring consistent behavior across runtime model swaps.
+
+11. **Finish signal validation**: When `require_finish_signal=True`, streams must end with a finish signal (finish_reason, normalized_finish_reason, or finish_state). Streams without one raise `IncompleteStreamError` with the partial message, allowing callers to retry or handle incomplete responses.

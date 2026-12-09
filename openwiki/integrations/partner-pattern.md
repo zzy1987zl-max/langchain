@@ -12,8 +12,6 @@ sources:
     resource: repo://libs/model-profiles/langchain_model_profiles/cli.py
   - id: openwiki-source-a12395e96060f062d8ec1ca2
     resource: repo://libs/partners/anthropic/langchain_anthropic/__init__.py
-  - id: openwiki-source-04e3ac4f56ff2adb2b02de7d
-    resource: repo://libs/partners/anthropic/pyproject.toml
   - id: openwiki-source-1e66a9da38565f8901e651f4
     resource: repo://libs/partners/openai/langchain_openai/__init__.py
   - id: openwiki-source-738512768ef81ae009b097ac
@@ -31,7 +29,7 @@ sources:
 generated: { by: "openwiki/0.5.0", at: "2026-12-02T08:22:09.653Z" }
 verified:
   - by: openwiki/0.5.0
-    at: 2026-12-07T08:19:44.984Z
+    at: 2026-12-09T08:19:29.296Z
 ---
 
 # Partner Pattern: Provider Integration Framework

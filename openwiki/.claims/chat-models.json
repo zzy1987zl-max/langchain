@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:a616d32860347d7d073c097263f012fe1702e2eecf7e1f5e24bd8c231679a698",
+  "pageVersion": "sha256:6c4d09518c8367170fb88346faac48b0f32082e84d46da54418c47c36dc7d0d6",
   "claims": [
     {
       "id": "claim_d2cdcf05dd4149bb9ea0a5fb0d1568d8",
@@ -17,20 +17,20 @@
       "statement": "BaseChatModel provides synchronous invoke/stream and asynchronous ainvoke/astream methods that handle message conversion, callback lifecycle (on_chat_model_start, on_llm_new_token, on_llm_end, on_llm_error), rate limiting, and routing to streaming or non-streaming code paths based on model implementation and configuration.",
       "evidence": [
         {
-          "resource": "repo://libs/core/langchain_core/language_models/chat_models.py#L543-L567",
-          "version": "repo-lines-v1:sha256:9f2eeefe44f3269e2c844d9e1ba2d80b6026f68ebd5d7eaedb03f3ace1ee9883:eyJzZWxlY3RlZExpbmVDb3VudCI6MjUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjdlNGExMDE2MjNjYjY2YmFjYzAwNDk1N2NhMzI2M2E2YzY5NDU0NTk2OWZlMDZiZDI2MGIzMzAyYjNkYWRhMDMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU5MDlhNTNhNjE4ZDAyOGUxZDMwMDBjMGE3YWJjZWVjYmU1ZmIzN2Y0ZTUxMWVmZTQ2NjQzZmFkNmU2Njg3MmYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjM1OTZhNTdkNGQ0MWJiMTFmNDUzM2Y0MzgxNDA2MmRiMDAwNzUzNjZjNTMyZTMwZDNmYjM4ZDQ4OTkwOTU3MGQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjU3ZGNlNTdlMDdiMTM0MmRhY2YxNmNiZjNjMTllMzUxMzFmNWM0YTg3MGU2M2EyMGY3MGI2Y2ZkYjVkMjFhYzQifQ"
+          "resource": "repo://libs/core/langchain_core/language_models/chat_models.py#L527-L551",
+          "version": "repo-lines-v1:sha256:5817daf57624259380eadb7be3a84f6fe0eaa51d6898f543a9e9e570eefb7336:eyJzZWxlY3RlZExpbmVDb3VudCI6MjUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjE4OGI2M2MwMWVkZTA5YWU2OTIyYzY0ZGM3YjhiZWY2NWU4M2EwYzhlYjVlMjQ0MzFhMmNmZWUyM2U4MGEwYWEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjBlZDJhODcyMmZmNmUyMjY3ZDNlNWE3NTE4ZTk5M2M3YThlYzU1ZDRjOGFlNDBkNDkxODQ2N2IzOGU1MWI2MWMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijc1Y2I5ZmQ1NjMxMjllNTg1NDc2NjEzNTBiYTM2OTcwMjI2NjYwN2VhY2U4YTNkODhjNmQ1ZDM0YTljYjViODEifQ"
         },
         {
-          "resource": "repo://libs/core/langchain_core/language_models/chat_models.py#L570-L592",
-          "version": "repo-lines-v1:sha256:968b1b7234ce77c599f6f63e3f0f8b8cc1223b31d0c1fb2c59c701d8440d285c:eyJzZWxlY3RlZExpbmVDb3VudCI6MjMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNhMTRjNmYzN2M0MTFmMWRkOTg2MzIyZWZkNDk3Njg4NDRmZjg1N2ZhNDE3Y2ExZWIzMmM2YmJkM2VjYjdkMjgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjhhZmU0YTdmZWIzYzVlN2ZiOGNjZjcwZmE3NzIzNDkxYWMzOTgwOWRmZjE4YWVmMmFiODE1YzExZjc2MzM0YTAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjZiZTE5OTJkNWRlYTVjODdhNmQ5NjlhYTFmNmNmN2Y3MjE5YWNmZDkzNjgzMzFhOTIxOGRiZDhiYTM4YjQ5MTYifQ"
+          "resource": "repo://libs/core/langchain_core/language_models/chat_models.py#L554-L575",
+          "version": "repo-lines-v1:sha256:98c3ad4c35c8dba3630f99192b29c1ee9380bc5ea93925d76f2acf6581d33d51:eyJzZWxlY3RlZExpbmVDb3VudCI6MjIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjcyMGI0YTY5MDQ3OTNhNDUxMDkzZjllZGIxNTcyZjk3NjVjNDc3OTg5NDY0NjJkMTU4YjQzNjgxNThhYTI4MGQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImNlZjM2Y2M4YjJmN2QxY2RmZGMwYWYwM2ZmMzIxYWVhYzU5YjkxOTg0YmJjMjQ0MGY0Yzg5M2JhN2Y0NjM1MjEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImVkODQ2MTA2ZGEzYWU2ODczMmU3MDBkNDhhOTU4ZmJkNWUyNDE3ZjgwYjJkYTIwYmM3ZWJhMjUyZDY3MmJjNDUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjBlYzNmMzQyMzUzMjYxZWFlZWY5NGFiMDVmYjUxZjM1MmU2MTRkNTY1NTQxYTEwYTQ4N2YwMGZiNzg3YTY3YmMifQ"
         },
         {
-          "resource": "repo://libs/core/langchain_core/language_models/chat_models.py#L797-L929",
-          "version": "repo-lines-v1:sha256:06be6d309850084579d5333ee0e4c9e751b652357d5bf39ad736f27c7b78b6c1:eyJzZWxlY3RlZExpbmVDb3VudCI6MTMzLCJmaXJzdFNlbGVjdGVkTGluZUhhc2giOiI2ZDAyZmNjYzVhNWFhZDlkMmZkZjc1NmZjN2ZlNjkzNDBmMWQzNzgwMTc0MDE2NjM4MzI0MGMzZWE2YzFmNDRmIiwibGFzdFNlbGVjdGVkTGluZUhhc2giOiJkY2QzNjk0NWMxOWUwNDMwZjU4OTFkNWM0NDU3MzEyNTlhOWQ4MjJhMjFmYWFiNWNjMjZmNWNlMmE2YjU0YTkzIiwicHJlY2VkaW5nQ29udGV4dExpbmVDb3VudCI6MywicHJlY2VkaW5nQ29udGV4dEhhc2giOiIxYWFjOTNhNjQzOWE2NDQxYTAyMTUwYzIyNmQ4MzdmYTI1YTQ2YzI1YTY3NzkzYjQyYjQ2YTVhMjk0ZjhkZTM4IiwiZm9sbG93aW5nQ29udGV4dExpbmVDb3VudCI6MywiZm9sbG93aW5nQ29udGV4dEhhc2giOiJiNzE4MGY2YWMyMmI1N2I1ZDI1N2FhMWYwMTljNmU2ODhlNjgxMDYxNGI4MTRhNTc4M2ZlOWViMzcyNDVlMzdmIn0"
+          "resource": "repo://libs/core/langchain_core/language_models/chat_models.py#L860-L994",
+          "version": "repo-lines-v1:sha256:9848a6510ec9bbf0dd31609a42dfa6456dc28a01b40621caa90a853203b410f9:eyJzZWxlY3RlZExpbmVDb3VudCI6MTM1LCJmaXJzdFNlbGVjdGVkTGluZUhhc2giOiI2ZDAyZmNjYzVhNWFhZDlkMmZkZjc1NmZjN2ZlNjkzNDBmMWQzNzgwMTc0MDE2NjM4MzI0MGMzZWE2YzFmNDRmIiwibGFzdFNlbGVjdGVkTGluZUhhc2giOiJkY2QzNjk0NWMxOWUwNDMwZjU4OTFkNWM0NDU3MzEyNTlhOWQ4MjJhMjFmYWFiNWNjMjZmNWNlMmE2YjU0YTkzIiwicHJlY2VkaW5nQ29udGV4dExpbmVDb3VudCI6MywicHJlY2VkaW5nQ29udGV4dEhhc2giOiIxYWFjOTNhNjQzOWE2NDQxYTAyMTUwYzIyNmQ4MzdmYTI1YTQ2YzI1YTY3NzkzYjQyYjQ2YTVhMjk0ZjhkZTM4IiwiZm9sbG93aW5nQ29udGV4dExpbmVDb3VudCI6MywiZm9sbG93aW5nQ29udGV4dEhhc2giOiJiNzE4MGY2YWMyMmI1N2I1ZDI1N2FhMWYwMTljNmU2ODhlNjgxMDYxNGI4MTRhNTc4M2ZlOWViMzcyNDVlMzdmIn0"
         },
         {
-          "resource": "repo://libs/core/langchain_core/language_models/chat_models.py#L932-L1068",
-          "version": "repo-lines-v1:sha256:769f8f41feebf6cf87de46cee33c958ee31608710bccc194995004ffd24f491c:eyJzZWxlY3RlZExpbmVDb3VudCI6MTM3LCJmaXJzdFNlbGVjdGVkTGluZUhhc2giOiIzNGU4YzYzMWQ3M2ZkMDAzMjFkNmUyY2IyNzUwZWE2M2VhYmVlOGIzNjc2YmMwYTEzZjMwZmQ1NDY0NjUwM2NiIiwibGFzdFNlbGVjdGVkTGluZUhhc2giOiI1OTA5YTUzYTYxOGQwMjhlMWQzMDAwYzBhN2FiY2VlY2JlNWZiMzdmNGU1MTFlZmU0NjY0M2ZhZDZlNjY4NzJmIiwicHJlY2VkaW5nQ29udGV4dExpbmVDb3VudCI6MywicHJlY2VkaW5nQ29udGV4dEhhc2giOiI3Mjc2ZmE5ODdiZGNkNTJkOTZhNjQ5YjNiNTcyYmRiMjZiOWU5MjcxYTNmMjljZjc0MTI1NDBkNzM1YjJkM2Q0IiwiZm9sbG93aW5nQ29udGV4dExpbmVDb3VudCI6MywiZm9sbG93aW5nQ29udGV4dEhhc2giOiI5ZGYxYTdhNTVlNzBlNDQ2YzhjY2RkYzkxZjRjOWY2ZDg5YTc4ZmVjMDNlZTQyN2U1MTA5MWVkOGRhMmJiYzM5In0"
+          "resource": "repo://libs/core/langchain_core/language_models/chat_models.py#L997-L1135",
+          "version": "repo-lines-v1:sha256:2305a8bf53d9e32d4a2c64198dcaf3838b484c6e47ce6d33e707b473c9e80bae:eyJzZWxlY3RlZExpbmVDb3VudCI6MTM5LCJmaXJzdFNlbGVjdGVkTGluZUhhc2giOiIzNGU4YzYzMWQ3M2ZkMDAzMjFkNmUyY2IyNzUwZWE2M2VhYmVlOGIzNjc2YmMwYTEzZjMwZmQ1NDY0NjUwM2NiIiwibGFzdFNlbGVjdGVkTGluZUhhc2giOiI1OTA5YTUzYTYxOGQwMjhlMWQzMDAwYzBhN2FiY2VlY2JlNWZiMzdmNGU1MTFlZmU0NjY0M2ZhZDZlNjY4NzJmIiwicHJlY2VkaW5nQ29udGV4dExpbmVDb3VudCI6MywicHJlY2VkaW5nQ29udGV4dEhhc2giOiI3Mjc2ZmE5ODdiZGNkNTJkOTZhNjQ5YjNiNTcyYmRiMjZiOWU5MjcxYTNmMjljZjc0MTI1NDBkNzM1YjJkM2Q0IiwiZm9sbG93aW5nQ29udGV4dExpbmVDb3VudCI6MywiZm9sbG93aW5nQ29udGV4dEhhc2giOiI5ZGYxYTdhNTVlNzBlNDQ2YzhjY2RkYzkxZjRjOWY2ZDg5YTc4ZmVjMDNlZTQyN2U1MTA5MWVkOGRhMmJiYzM5In0"
         }
       ]
     },
@@ -97,12 +97,12 @@
       "statement": "_generate_with_cache() and _agenerate_with_cache() wrap the core generation methods to transparently check and populate prompt caches via self.cache or get_llm_cache(). Cache hits replay v2 events if attached handlers support them, providing transparent caching with consistent callback behavior.",
       "evidence": [
         {
-          "resource": "repo://libs/core/langchain_core/language_models/chat_models.py#L2028-L2191",
-          "version": "repo-lines-v1:sha256:39d9138a4f7deac50189bdc15dbc4a388b13f45f3f5bd92b413fe18262c2f17c:eyJzZWxlY3RlZExpbmVDb3VudCI6MTY0LCJmaXJzdFNlbGVjdGVkTGluZUhhc2giOiIwMzVhNGQ1NGU3ZGUxYTdmYjE3YjU4OTllNWFkMjMwMWMwZGEwODlhOGVkYmMxMWU4N2NlOGViNzFiMzcwMGZkIiwibGFzdFNlbGVjdGVkTGluZUhhc2giOiJlNmFhMDIzYTM3NTExYWZlMjk3Njk3YTY5MzQ2NWQ2OTMxNjdhMDZiNTEzNDk4NzNjYWNhNWYyODBkNDYyM2IxIiwicHJlY2VkaW5nQ29udGV4dExpbmVDb3VudCI6MywicHJlY2VkaW5nQ29udGV4dEhhc2giOiJjMTQyMzMyMGQ3N2NlMTg4MDY2OTBlZmRiOGUwOWZjNmU3MjZiODVmYjRkN2U2YTU1MTBiNWIxZGI0MDgzYWNmIiwiZm9sbG93aW5nQ29udGV4dExpbmVDb3VudCI6MywiZm9sbG93aW5nQ29udGV4dEhhc2giOiI4YjJkYjQzZDcyMTI2OWU5OWNjOWM5MTQ3NThiMzc1YmJiNmIyNGU4MTVhYjM2ODM2NTk4M2RkMDUyNjgzYzEzIn0"
+          "resource": "repo://libs/core/langchain_core/language_models/chat_models.py#L2116-L2277",
+          "version": "repo-lines-v1:sha256:7193bf1b5a3725eb1aecc4914de5639addced98a003a0060b1be343ed442b09e:eyJzZWxlY3RlZExpbmVDb3VudCI6MTYyLCJmaXJzdFNlbGVjdGVkTGluZUhhc2giOiIwMzVhNGQ1NGU3ZGUxYTdmYjE3YjU4OTllNWFkMjMwMWMwZGEwODlhOGVkYmMxMWU4N2NlOGViNzFiMzcwMGZkIiwibGFzdFNlbGVjdGVkTGluZUhhc2giOiI1NTAzMmU5NjRkMDkzMjM1MWU1ZDE4NTI2OTI4MWIxNzFhM2EwOWIwOGIyODZlNjYxZWE0NzAzMjNjODJlYjRkIiwicHJlY2VkaW5nQ29udGV4dExpbmVDb3VudCI6MywicHJlY2VkaW5nQ29udGV4dEhhc2giOiJjMTQyMzMyMGQ3N2NlMTg4MDY2OTBlZmRiOGUwOWZjNmU3MjZiODVmYjRkN2U2YTU1MTBiNWIxZGI0MDgzYWNmIiwiZm9sbG93aW5nQ29udGV4dExpbmVDb3VudCI6MywiZm9sbG93aW5nQ29udGV4dEhhc2giOiIxYjY0MjJjY2MxOGY5YzdiMTIwZTcxODY1N2RhZWMwYTRmYWExNWEwN2VkMWY0ZTA0MzhhZGM1YjFiN2Y0MjQxIn0"
         },
         {
-          "resource": "repo://libs/core/langchain_core/language_models/chat_models.py#L2191-L2350",
-          "version": "repo-lines-v1:sha256:72960384af68b407a65f0163290cf8daefc6d3ada47f26c8a413e3454d4b200f:eyJzZWxlY3RlZExpbmVDb3VudCI6MTYwLCJmaXJzdFNlbGVjdGVkTGluZUhhc2giOiJlNmFhMDIzYTM3NTExYWZlMjk3Njk3YTY5MzQ2NWQ2OTMxNjdhMDZiNTEzNDk4NzNjYWNhNWYyODBkNDYyM2IxIiwibGFzdFNlbGVjdGVkTGluZUhhc2giOiI3NzJmOTY5NWM3NDY3Yzc0NzczYzljZTdmYzQyOWM1ZDBkMGU0ODdmM2M1MWQxNWQ2NjY4YTNkMjQwNzJiYjk1IiwicHJlY2VkaW5nQ29udGV4dExpbmVDb3VudCI6MywicHJlY2VkaW5nQ29udGV4dEhhc2giOiJhNzdmOTRhNGM3MzRhMWEwMjU5YTMxOThhZTg0Mjg1NmY4OWM5ZGQ5MTQ5YzVlODIyNzQ3NmZkYzEyMTY3N2JkIiwiZm9sbG93aW5nQ29udGV4dExpbmVDb3VudCI6MywiZm9sbG93aW5nQ29udGV4dEhhc2giOiI3NTg3OTY0N2FmZDExNGM1MTI3Y2Q1Y2ViNzcyODRjMjNiNzBkYTE5NDJhNGE2NzU0NDRkNmNhZjEyY2MzZTM0In0"
+          "resource": "repo://libs/core/langchain_core/language_models/chat_models.py#L2171-L2196",
+          "version": "repo-lines-v1:sha256:7a076d636a0babbb4198bfec54d8e5f4c92beb31baaa5bd494bcaf7fc1f2e42f:eyJzZWxlY3RlZExpbmVDb3VudCI6MjYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU1MWE5NGYyY2Q1YWZjNWY4OGU0NWJjYmUyYTk3ODZiN2EyNDhlZjRhYjE0Nzg3ODRiZGVmZTcyYjEwYTIwNmUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU1MDMyZTk2NGQwOTMyMzUxZTVkMTg1MjY5MjgxYjE3MWEzYTA5YjA4YjI4NmU2NjFlYTQ3MDMyM2M4MmViNGQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjVmZDc1ZTk1YmIwZDQxYTU4NjRmNTIwY2ZlYTA1MWQ1MTk2MDlmZWRjMGY4ZTY2MWZlOTUwYzcyMGY1ZmE4ZDEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjAwZjkyMTg1MjIzYzM1N2JkY2VkY2Y4NzBhM2FlODY5YmEwYzUzMjgzN2YyOTk3YWE2MWI2YjEyZjg4NTYzN2QifQ"
         }
       ]
     },
@@ -287,8 +287,8 @@
       "statement": "_chat_model_stream_v3() returns a ChatModelStream with lazy initialization. It wraps event iteration via _iter_v2_events and uses a pump mechanism (pump_one) to lazily consume events. Rate limiting, event collection, and lifecycle callbacks are managed via closures with shared state.",
       "evidence": [
         {
-          "resource": "repo://libs/core/langchain_core/language_models/chat_models.py#L994-L1133",
-          "version": "repo-lines-v1:sha256:17470f2c3a49199d7429e7a2fc0e92c26ca28ce4076e8c681e7e17a3811eb567:eyJzZWxlY3RlZExpbmVDb3VudCI6MTQwLCJmaXJzdFNlbGVjdGVkTGluZUhhc2giOiIwNTY0MGNlY2IxYjc3YWNjYTM2MTU0MjZlMDdkNTQzNWZiMDllOTMzMmU1ZjRiNjFlZTg5MDU2YzQzNjNiYzJmIiwibGFzdFNlbGVjdGVkTGluZUhhc2giOiIyMmU3M2VlMDNmNzM5OWVhYjExMWEwMjE5MWZmYTc5MzJhOGFiYmU5MWFkM2NiYTM1Mzc0M2I2MDI4MjI4MGU2IiwicHJlY2VkaW5nQ29udGV4dExpbmVDb3VudCI6MywicHJlY2VkaW5nQ29udGV4dEhhc2giOiI5ZGYxYTdhNTVlNzBlNDQ2YzhjY2RkYzkxZjRjOWY2ZDg5YTc4ZmVjMDNlZTQyN2U1MTA5MWVkOGRhMmJiYzM5IiwiZm9sbG93aW5nQ29udGV4dExpbmVDb3VudCI6MywiZm9sbG93aW5nQ29udGV4dEhhc2giOiJiYmJlNTNhODc3ZDc2ZGI4ODA1MTI0YzYzNjcxMDM2OWI3YWE3YTliZjFjYWVmMTEzOGQ4MzEyMzY4YzA1MTdhIn0"
+          "resource": "repo://libs/core/langchain_core/language_models/chat_models.py#L1140-L1283",
+          "version": "repo-lines-v1:sha256:3f8d88dfc09f90f223191163f6a0caec5891855386d21802adeb7bf407c5b1bf:eyJzZWxlY3RlZExpbmVDb3VudCI6MTQ0LCJmaXJzdFNlbGVjdGVkTGluZUhhc2giOiJhYTE1ZDc1NjJiMWEwNGE3M2RmMGVjOTFhYjI5ODVjOWUzNGU2NjNkNjcyM2Q2MzVhYjVjZTQzNTI1NWY5ODVkIiwibGFzdFNlbGVjdGVkTGluZUhhc2giOiIyMmU3M2VlMDNmNzM5OWVhYjExMWEwMjE5MWZmYTc5MzJhOGFiYmU5MWFkM2NiYTM1Mzc0M2I2MDI4MjI4MGU2IiwicHJlY2VkaW5nQ29udGV4dExpbmVDb3VudCI6MywicHJlY2VkaW5nQ29udGV4dEhhc2giOiI2YjRlNzQ0ZThjZjE5MzY0OGExNzA1ZWRlZjE5N2M0NTNkNGM5NWE1YzI0MTUyNzdlMTA3NzFjMDgxOTFhYWRiIiwiZm9sbG93aW5nQ29udGV4dExpbmVDb3VudCI6MywiZm9sbG93aW5nQ29udGV4dEhhc2giOiJiYmJlNTNhODc3ZDc2ZGI4ODA1MTI0YzYzNjcxMDM2OWI3YWE3YTliZjFjYWVmMTEzOGQ4MzEyMzY4YzA1MTdhIn0"
         }
       ]
     },
@@ -405,10 +405,70 @@
           "version": "repo-lines-v1:sha256:a732c1c124fb5420deb79366dc38eb2eb9718106ab90e22c0a8cd9e494f9b519:eyJzZWxlY3RlZExpbmVDb3VudCI6NDcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImMzYjgzYWViMmQ4YjA1MjI2NzAwYjk2ZDEyZjA1NDA4YjBhNWUzYjU1NDVlNDkzZmIzNDU5NzE4YWY4ZGQyYjEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjY4MzY4NGQ3MjNhZDUwZjhhMWIyOTljZjBmNThjZmIzOGFiYjNkM2QwZTFiZmJkOWZjNzA0MzljYTY3ZWJiN2QiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImE5NTZmOGQwMDlhYjQ1NDE0MTczNGE4ZWNhZjg1YzQyMWRkMWYxMTViNWE1NDUyZTJmYWI0YTRmOTk0MjA2YzAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijg4NmMwNzAwZjRlYmRkMjI4NDcwYzMxNWRkMzY2ZDM5MTBkMWExYjk5Njg3YzkzYWJmYTE2ODRjOGVmNDE4MGEifQ"
         }
       ]
+    },
+    {
+      "id": "claim_fb8bb850f944431eaad77d9e9e56d51a",
+      "statement": "Finish signal validation detects incomplete streams: _requires_finish_signal() determines if validation is enabled, _raise_if_stream_incomplete() checks chunks for finish fields, _raise_if_finish_event_incomplete() validates v2 protocol events, and _incomplete_stream_error() constructs IncompleteStreamError with optional partial message. Finish signals are provider fields: finish_reason (raw), normalized_finish_reason (standardized), or finish_state. When enabled and missing, streams raise IncompleteStreamError (retryable, is_retryable=True).",
+      "evidence": [
+        {
+          "resource": "repo://libs/core/langchain_core/exceptions.py#L207-L237",
+          "version": "repo-lines-v1:sha256:d25b2a0401f9f2eaaea73bb3760fb7b9c2e2c194837e0cdb7f38683b44e29f6e:eyJzZWxlY3RlZExpbmVDb3VudCI6MzEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImRjZTVhNjIwYmJkNDczZGQyMTg5MWZhN2M5ZGIyM2M2OTU3ZDliNzEzYmZlNmZlZDQyZDg5M2Q1NWJjOTkxNmMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImZmNGY4ZTA3ZjEzNmZmMjY5ZmY2YTUyMzZhZDU5Mjc4MTRmOGFmMzhkOWQzOGZhYzllZjMzZTEyNjNiYmYwNGUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImY2NGUwM2E1OThiOGIzMTFmMWI2MThiZTc0MzMzMmZlNmNmMjU2OGQwODA3OTJjZjY5NzJjYzA0ZmNlNTkzZmYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImJmZjAyNTRmOTQ2Y2E3ZTE0ZjE5MzA1YjNhM2JhMTE2MWVjNTIwYmJiZmE0YmQ0NWJmNzJjZjE3ZWIyN2E2YzQifQ"
+        },
+        {
+          "resource": "repo://libs/core/langchain_core/language_models/_finish_reason.py#L15-L59",
+          "version": "repo-lines-v1:sha256:94d86ed089f685348833602328fe5ffb2b3ab97d0a596538a859914f2e0e2dbe:eyJzZWxlY3RlZExpbmVDb3VudCI6NDUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjFkYmMyY2Q5NmJlYzQ2OWQ4M2M2Yzk4MjAyNjFiNWE3NjIxYTIxMWVjMzJhNzc0MDQxMGNmZjVmNTgyYTZiZTgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVlNDkzMmQ4OGJjYjdmZmVlMWI2OTE2MGYyNDMwZDliZTU4ZDVmMGFmZDZiZjM2MDNkMWVhMzcxN2NiYjUxNDgiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjgyZDg0YWVjNDlhODk3OTg2ZWMxYTM4Yzk2YzQzZTE2NWRjZTljMzQyNTE1MWE2YmYyYjE1YzVjMWMxMWQ2MmYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://libs/core/langchain_core/language_models/chat_models.py#L618-L650",
+          "version": "repo-lines-v1:sha256:113ceac1ebd8487c6b6097270fc6b00a122bb0c543975314739e2b8a4b825397:eyJzZWxlY3RlZExpbmVDb3VudCI6MzMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImFiNmNhM2MzMzViNWJkZjkwNGJkYThmYjU1NzgzYWVlZjdlMmU3YWYyMGFmNjI2N2M4ZDFkNjA0M2MzZjgwMDkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU5MDlhNTNhNjE4ZDAyOGUxZDMwMDBjMGE3YWJjZWVjYmU1ZmIzN2Y0ZTUxMWVmZTQ2NjQzZmFkNmU2Njg3MmYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImJiOTA1ZjA1ZmUzMDYyZjUzZmQ2MDRhMjI1NDY0ZGVkYTQ2ODg4OWI0ZDdiMTk1ZGQ0MzAzMjZmYWFhMDFmZmUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijc4OGM3ZDI0YTAwNTU4ZTA0NDRkZDA1NWNiNTAzZjJjOTE5YjY4Y2QzNzhhM2NiNTU4Mzg4YThjMzY4ZDdmZWYifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_8fccced75a3043abb434e7f5fd191dc5",
+      "statement": "BaseChatModel.require_finish_signal field controls finish signal validation: None or False disables checking (default), True enables strict validation. Integrations override _requires_finish_signal() to enforce require_finish_signal is not False (default-on). When enabled, streams without any finish field (finish_reason, normalized_finish_reason, finish_state) raise IncompleteStreamError with guidance to set require_finish_signal=False for models that don't send finish signals.",
+      "evidence": [
+        {
+          "resource": "repo://libs/core/langchain_core/language_models/chat_models.py#L618-L650",
+          "version": "repo-lines-v1:sha256:113ceac1ebd8487c6b6097270fc6b00a122bb0c543975314739e2b8a4b825397:eyJzZWxlY3RlZExpbmVDb3VudCI6MzMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImFiNmNhM2MzMzViNWJkZjkwNGJkYThmYjU1NzgzYWVlZjdlMmU3YWYyMGFmNjI2N2M4ZDFkNjA0M2MzZjgwMDkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU5MDlhNTNhNjE4ZDAyOGUxZDMwMDBjMGE3YWJjZWVjYmU1ZmIzN2Y0ZTUxMWVmZTQ2NjQzZmFkNmU2Njg3MmYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImJiOTA1ZjA1ZmUzMDYyZjUzZmQ2MDRhMjI1NDY0ZGVkYTQ2ODg4OWI0ZDdiMTk1ZGQ0MzAzMjZmYWFhMDFmZmUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijc4OGM3ZDI0YTAwNTU4ZTA0NDRkZDA1NWNiNTAzZjJjOTE5YjY4Y2QzNzhhM2NiNTU4Mzg4YThjMzY4ZDdmZWYifQ"
+        },
+        {
+          "resource": "repo://libs/core/tests/unit_tests/language_models/test_incomplete_stream.py#L29-L92",
+          "version": "repo-lines-v1:sha256:2871a30a016e45436d355e31cb1ba55caeb5a02f5eb55e4f9775f345f8bcee83:eyJzZWxlY3RlZExpbmVDb3VudCI6NjQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxMjZkOTYzMjdmZDJkMzEzMDM1ZjM0YWIyNWI1NjdhM2YxNWM5NGQwYTU1ZmExZmEyMTlkNWZiYjkzZWFiYWUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImNjNmVlMWJmZDMyNTIzYzc2MWI4NDkzYzRjYjFiZjc0NzJjM2VmMGYzMWZjYTVlMTUzNGZhODQ5Y2NlYTg4ZmQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImZlOWVhMzY4MjNhZWU3ZWQ2MzlmNTUwNDBmMTRkZDI3MzM5NTQzNTRmYjQwNDVkYTRlYWZjM2U0MTYyNTUxZTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_56fe33a3b4fd451498ae7595757299ef",
+      "statement": "_chat_model_stream_v3() and _achat_model_stream_v3() implement v3 event protocol streaming with lazy initialization via pump_one() closure. Callbacks (on_chat_model_start, on_llm_end, on_llm_error) are managed by the pump; rate limiting is applied only once during first pump_one() call. Finish signals trigger automatic message-finish dispatch if native event producer omits it (unless _requires_finish_signal() = True). Errors during event iteration fail the stream and emit on_llm_error.",
+      "evidence": [
+        {
+          "resource": "repo://libs/core/langchain_core/language_models/chat_models.py#L1140-L1283",
+          "version": "repo-lines-v1:sha256:3f8d88dfc09f90f223191163f6a0caec5891855386d21802adeb7bf407c5b1bf:eyJzZWxlY3RlZExpbmVDb3VudCI6MTQ0LCJmaXJzdFNlbGVjdGVkTGluZUhhc2giOiJhYTE1ZDc1NjJiMWEwNGE3M2RmMGVjOTFhYjI5ODVjOWUzNGU2NjNkNjcyM2Q2MzVhYjVjZTQzNTI1NWY5ODVkIiwibGFzdFNlbGVjdGVkTGluZUhhc2giOiIyMmU3M2VlMDNmNzM5OWVhYjExMWEwMjE5MWZmYTc5MzJhOGFiYmU5MWFkM2NiYTM1Mzc0M2I2MDI4MjI4MGU2IiwicHJlY2VkaW5nQ29udGV4dExpbmVDb3VudCI6MywicHJlY2VkaW5nQ29udGV4dEhhc2giOiI2YjRlNzQ0ZThjZjE5MzY0OGExNzA1ZWRlZjE5N2M0NTNkNGM5NWE1YzI0MTUyNzdlMTA3NzFjMDgxOTFhYWRiIiwiZm9sbG93aW5nQ29udGV4dExpbmVDb3VudCI6MywiZm9sbG93aW5nQ29udGV4dEhhc2giOiJiYmJlNTNhODc3ZDc2ZGI4ODA1MTI0YzYzNjcxMDM2OWI3YWE3YTliZjFjYWVmMTEzOGQ4MzEyMzY4YzA1MTdhIn0"
+        },
+        {
+          "resource": "repo://libs/core/langchain_core/language_models/chat_models.py#L1222-L1279",
+          "version": "repo-lines-v1:sha256:847b73b7b8d98dd6cc376ca2f5e251a3aae95bdf2490226f4be2e474c780e0bc:eyJzZWxlY3RlZExpbmVDb3VudCI6NTgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImRmYjEyODE3NTQxZjU3NWQ4YTYwMDc1MzdlZWJiZmQxODRlOWY2N2NjMDE0OTYyM2ZiMjgwN2E0YzY4ZjMxY2IiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjBhMjJkZDMxZjcxNWVmZGQ4YjAxZGYyYTY0Mzc3OGI1MDIxN2RhMmE1Nzc0ZTBlYzA2MDNlZjczNDhjYmE1MmYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjQxNmE1ZjgyNjQ4MDFjZGQ5OTFkOTE0ZGY0NGM0ODViZGE0OGIzMTEzZjk4OTcwM2ZhMGZmODAwODA5NDA1NTciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjU2NGZhYWVhMTE3NDMxNzgxOTI1M2VhMDZhYjE4ZTRlY2NhNzAyMmM1OGMzYjY0NzJmNmUzZGJkYjljMmI4NmEifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_0ceeba214fe5485f803c0ee1356f6ff0",
+      "statement": "agenerate() supports cancellation via asyncio.CancelledError and ExpectedCancellation. _aend_cancelled_runs() ensures cancelled tasks have on_llm_error/on_llm_end callbacks invoked even if the caller is cancelled again. Completed tasks get on_llm_end; cancelled ones get on_llm_error with their exception if available. Callbacks use @shielded decorator to complete even under cancellation.",
+      "evidence": [
+        {
+          "resource": "repo://libs/core/langchain_core/language_models/chat_models.py#L2033-L2090",
+          "version": "repo-lines-v1:sha256:43ddc21c51ce0bdfbd0b1640ac2ff98b5b0ef0bdd46510c2e2832f5a6a743a58:eyJzZWxlY3RlZExpbmVDb3VudCI6NTgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxYWJjZDBjYzY5MTNkNGY1MWViMjFlNGY1YWZjMmU5MGY4NmQzNmE0NTBiYjQyY2IwNWM2ZjNlMGQ3MDZmOGMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImEwYzllZDJjMTJjZjYzMDNlYzQwZGE0ZDdkNTI1MGVhOWQzYzQ0MzMxNzliNmI4ZTFhMDQ5MjEzMjIwYTE2ZmYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjEwOTBjNTIxMTc2Y2ZiYzUyNGM3ZGM4OTc4M2Q5OTY2ZDhhMDJlYzJmOTg3Y2EyYTY5MWZmMDViYTMwNjI0MTAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImY5NDQ3NmFhNDk3NjU5MjgzMGZiZDI2NGRhYTA1YWU5NzMzZTQ4MGY2ZTUxNTU1M2ZjOWUwNTY0YWYyNWU3ZTcifQ"
+        },
+        {
+          "resource": "repo://libs/core/tests/unit_tests/language_models/chat_models/test_cancellation.py#L1-L100",
+          "version": "repo-lines-v1:sha256:1b9a1271100a8b56ca27d71c5de2019c4620ada3e463b17a725afe953156e5e7:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAwLCJmaXJzdFNlbGVjdGVkTGluZUhhc2giOiIxOTk3OTc1ZmY1ZmYzZDMzOTI4MDhiN2U3ZjEwMjk1OWRlYTUyNjMzZGZhOWQ5Y2I0YmFhMmQzYzM5N2Q3NzYyIiwibGFzdFNlbGVjdGVkTGluZUhhc2giOiI5MDY3MDUwZTU2ODFhZGI4Mjc1OWJjNTk0NzgxYjEwZjU5OWMzMzM1YWY1ZTlhM2NlYjgxZjAwMmM5OWY5NjMyIiwicHJlY2VkaW5nQ29udGV4dExpbmVDb3VudCI6MCwicHJlY2VkaW5nQ29udGV4dEhhc2giOiJlM2IwYzQ0Mjk4ZmMxYzE0OWFmYmY0Yzg5OTZmYjkyNDI3YWU0MWU0NjQ5YjkzNGNhNDk1OTkxYjc4NTJiODU1IiwiZm9sbG93aW5nQ29udGV4dExpbmVDb3VudCI6MywiZm9sbG93aW5nQ29udGV4dEhhc2giOiIwOWI5NzgxZmU2YmNlZTUyNzJiMjJkZThiZTJmM2NhN2MyOTk2M2ViYjU0Y2NhZDk4NjViYzYxYzYzZDk3M2Q4In0"
+        }
+      ]
     }
   ],
   "verification": {
     "by": "openwiki/0.5.0",
-    "at": "2026-12-07T08:19:44.984Z"
+    "at": "2026-12-09T08:19:29.296Z"
   }
 }

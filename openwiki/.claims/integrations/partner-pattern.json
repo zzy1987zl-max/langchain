@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:7ca7483ea74284a65765e3bf535facdc27ff58f48bf3cdfa7f6ceec65d0269ba",
+  "pageVersion": "sha256:1f5aed840ccb3cac2b962c902df8e2d47b03b6572f3650ed50338ae419d1ccfd",
   "claims": [
     {
       "id": "claim_ce6852d27a0448efb1e79c96826e6363",
@@ -67,8 +67,8 @@
       "statement": "Tool calling integration: `bind_tools(tools, tool_choice)` converts schemas via provider-specific converters (e.g., `convert_to_openai_tool()`), passes tools to provider API, and parses responses into tool_calls on AIMessage.",
       "evidence": [
         {
-          "resource": "repo://libs/partners/openai/langchain_openai/chat_models/base.py#L2507-L2614",
-          "version": "repo-lines-v1:sha256:e70e182b4ac97dbb31781e62b73610acaac7835e375a22824a9110daca3e7945:eyJzZWxlY3RlZExpbmVDb3VudCI6MTA4LCJmaXJzdFNlbGVjdGVkTGluZUhhc2giOiJmMTg1NGIwNDY5MTdlM2FiMmFkMDI5ZTBlZWFlN2Y5MWQwYmUzZDY5MDE0YmI2MjdhYWRkZWYyZTY5ZDM4ODJkIiwibGFzdFNlbGVjdGVkTGluZUhhc2giOiIxMjA4ZTliMjUzOTRiM2I0YWY1MDgyODIxYWE2MjM5MTgyZjRhMTdlYzc0MTFhOGY0MzZlNTEyYTY2ZmU0YWFjIiwicHJlY2VkaW5nQ29udGV4dExpbmVDb3VudCI6MywicHJlY2VkaW5nQ29udGV4dEhhc2giOiI1MDg4MDFjYjgwMGUyZjIwMzc0ZDM5YTEzNzZjODU0ZGJlYTIzMGNlMGQ1YWM1ZGIyMDBlMWFjMjdkYjZjYTc3IiwiZm9sbG93aW5nQ29udGV4dExpbmVDb3VudCI6MywiZm9sbG93aW5nQ29udGV4dEhhc2giOiI1YTE0MTYxZjkzYTAyZjM1OWJkODA1ZmViNGI4OTZjNGYxMWVhYjRjNWY3ODQwNmZkY2Y5OTdjZWRjNjdjMmRiIn0"
+          "resource": "repo://libs/partners/openai/langchain_openai/chat_models/base.py#L2618-L2728",
+          "version": "repo-lines-v1:sha256:720865bc0214195b321a56c0f01b67dc23115c4bd228836d5dcf0d12f451adfa:eyJzZWxlY3RlZExpbmVDb3VudCI6MTExLCJmaXJzdFNlbGVjdGVkTGluZUhhc2giOiJmMTg1NGIwNDY5MTdlM2FiMmFkMDI5ZTBlZWFlN2Y5MWQwYmUzZDY5MDE0YmI2MjdhYWRkZWYyZTY5ZDM4ODJkIiwibGFzdFNlbGVjdGVkTGluZUhhc2giOiIxMjA4ZTliMjUzOTRiM2I0YWY1MDgyODIxYWE2MjM5MTgyZjRhMTdlYzc0MTFhOGY0MzZlNTEyYTY2ZmU0YWFjIiwicHJlY2VkaW5nQ29udGV4dExpbmVDb3VudCI6MywicHJlY2VkaW5nQ29udGV4dEhhc2giOiI1MDg4MDFjYjgwMGUyZjIwMzc0ZDM5YTEzNzZjODU0ZGJlYTIzMGNlMGQ1YWM1ZGIyMDBlMWFjMjdkYjZjYTc3IiwiZm9sbG93aW5nQ29udGV4dExpbmVDb3VudCI6MywiZm9sbG93aW5nQ29udGV4dEhhc2giOiI1YTE0MTYxZjkzYTAyZjM1OWJkODA1ZmViNGI4OTZjNGYxMWVhYjRjNWY3ODQwNmZkY2Y5OTdjZWRjNjdjMmRiIn0"
         }
       ]
     },
@@ -77,8 +77,8 @@
       "statement": "Structured output support via `with_structured_output(schema, method)` offers three methods: function_calling (tool-based, broad support), json_schema (Structured Outputs API, strict enforcement), and json_mode (JSON output hint, client-side parsing).",
       "evidence": [
         {
-          "resource": "repo://libs/partners/openai/langchain_openai/chat_models/base.py#L2616-L2878",
-          "version": "repo-lines-v1:sha256:bf3fa20475fbffe5fc97eddda435c8c6c46429527ee66727b102ee01d5d62e57:eyJzZWxlY3RlZExpbmVDb3VudCI6MjcwLCJmaXJzdFNlbGVjdGVkTGluZUhhc2giOiJiOTk3OTkzN2Q3ZGUxOTkyNzZjM2I3YzVkMTJkZWM2ODJhZTBmOTVjNTliZjA2OTlhNGI2OTRhZDg1ZWQxMTVhIiwibGFzdFNlbGVjdGVkTGluZUhhc2giOiJiZjc3ZTQ4NzBiM2UyMGQ3YTg4MDk2M2Y5NTc2NmIxYmJkOTc2YWIzNGU0OTE3Y2U4MzgyNGZjMTZjY2FlODBhIiwicHJlY2VkaW5nQ29udGV4dExpbmVDb3VudCI6MywicHJlY2VkaW5nQ29udGV4dEhhc2giOiI0ZTk3OWE3YzIxZjY0OWE3YWRhZTkyM2I0ZmJmYjQyZDY2N2FkMGU2MGMzOTgyMTU5MWM4MjY2YzFkYzVlNjUxIiwiZm9sbG93aW5nQ29udGV4dExpbmVDb3VudCI6MywiZm9sbG93aW5nQ29udGV4dEhhc2giOiJlYWYzZTViMjlhNzMzZGY1OWNlNGFjYjM0MDdlZDYwZTUzMjllODgyNGU5NDdlZmRmZTI3MWVhMzI2OTlkZDdkIn0"
+          "resource": "repo://libs/partners/openai/langchain_openai/chat_models/base.py#L2730-L2905",
+          "version": "repo-lines-v1:sha256:52606c21edad3d5c451822ecb8f3b01b75b089f4569a10b1fdb93acff304aa66:eyJzZWxlY3RlZExpbmVDb3VudCI6MTc2LCJmaXJzdFNlbGVjdGVkTGluZUhhc2giOiJiOTk3OTkzN2Q3ZGUxOTkyNzZjM2I3YzVkMTJkZWM2ODJhZTBmOTVjNTliZjA2OTlhNGI2OTRhZDg1ZWQxMTVhIiwibGFzdFNlbGVjdGVkTGluZUhhc2giOiIwMTU3NmZkOTgyNmM1OGY5YTBjYWQzMGE3NDcyMzczZGZiNTFmNmI0MDI0YzE4YzU5ZTBhOGYxYjNhMzkwZWNlIiwicHJlY2VkaW5nQ29udGV4dExpbmVDb3VudCI6MywicHJlY2VkaW5nQ29udGV4dEhhc2giOiI0ZTk3OWE3YzIxZjY0OWE3YWRhZTkyM2I0ZmJmYjQyZDY2N2FkMGU2MGMzOTgyMTU5MWM4MjY2YzFkYzVlNjUxIiwiZm9sbG93aW5nQ29udGV4dExpbmVDb3VudCI6MywiZm9sbG93aW5nQ29udGV4dEhhc2giOiI4OTNjOTQxNzcwZjkxNDg5OThiNGJiNWIwOWE3ZWY4ODNiNDMzYTY2Y2U4N2FmMDczYzJmMjkyMDAzNjg5MzIxIn0"
         }
       ]
     },
@@ -165,12 +165,8 @@
       "statement": "Partner packages are released independently on PyPI as langchain-<provider>, with each partner declaring its own semantic version, provider SDK dependencies, and langchain-core bounds, enabling rapid iteration without blocking other partners.",
       "evidence": [
         {
-          "resource": "repo://libs/partners/anthropic/pyproject.toml#L1-L80",
-          "version": "repo-lines-v1:sha256:0c550964cf7ea414a848014b3c64e8d9737525488f2cd153356ed731814a3932:eyJzZWxlY3RlZExpbmVDb3VudCI6ODAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjA0NTY5OTQ2YWM5YmJlN2NiMmNkZWMzZjhiZWNmMzQzNzUwYzU4YjliMzIxZWMyMTk1YmZiYWFiMmFhOGM0YmEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjZmMzQyNzY4ZDYyZjE5YWQzYTNiNGFlMGEwZDM1YTk4OGU1NmY3NjBhOTQxMzBlMTczMjA1MDg4MDA3ZTAxOWYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjMzMDc5NGNiODhiNDE3NTJlODI3NTQyYTQ4N2ZmNWNhMzY5MWJlNGE5YTIxYTllZDQyMjgxMWI1Y2E2NTcxOTcifQ"
-        },
-        {
-          "resource": "repo://libs/partners/openai/pyproject.toml#L1-L80",
-          "version": "repo-lines-v1:sha256:ccb5ffe60c4ea78634ef8d02e463b8e2ec21c4994bd1510e1116d44accfda013:eyJzZWxlY3RlZExpbmVDb3VudCI6ODAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjA0NTY5OTQ2YWM5YmJlN2NiMmNkZWMzZjhiZWNmMzQzNzUwYzU4YjliMzIxZWMyMTk1YmZiYWFiMmFhOGM0YmEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAwZDI5NzA0ZjJjMGJmZGQxODExZmEyOTlmMDNmZGQxNTEwMjI5NTQ1MjFhY2FmMWFjNWI1ZmE3YTA4N2QyNWUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjU3ZWZhMTQzNDIzNTBiMjA0ZTYwMjg3MTM4ODYyZGM0MTY0MDBlZGZiNjJlZmFmZmVkYTViMWU2NGU0MTc3MDYifQ"
+          "resource": "repo://libs/partners/openai/pyproject.toml#L22-L29",
+          "version": "repo-lines-v1:sha256:11ece0e6ce938f8e7fa943ae01882ef3933939703acf958c574687dc0c104c39:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNWE5YzQyOWU3NDA1YWM1NTFhNTA1MTYyMWY1MGQ0ODU1ZDhhMTFkOTUyOWM0MWY1Nzc4M2NhNGUzZDBlNjk4NiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZjk0MTZlMDlmNzhiYTMxNmMwMzI1NjgyMTNiODU1ZWU3NTZlNDE1NjVkOTE4ZjA5NTE5YzgxZmQ2MjBmNDA2MCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMzBlM2JkZDc0YWJkOGViYjVjMDMyNTNkNGZmNTA2ZmNhZmNjYWExZDkyMDVlMWQxZmMzMzUzOGY2MTViMTI1OCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNWE1MWQ5N2ZmNTI1YzUxZDhmNWFhM2JjNzRkMmM2OGI5YThkOGFiNTZhMGFhZWM5YzE0ZGZlY2JhYTE0OTQzMyJ9"
         }
       ]
     },
@@ -195,6 +191,6 @@
   ],
   "verification": {
     "by": "openwiki/0.5.0",
-    "at": "2026-12-07T08:19:44.984Z"
+    "at": "2026-12-09T08:19:29.296Z"
   }
 }

@@ -42,10 +42,10 @@ sources:
     resource: repo://libs/core/tests/unit_tests/messages/test_notification.py
   - id: openwiki-source-5b54a79fff5b1358acd7d4f3
     resource: repo://libs/core/tests/unit_tests/test_messages.py
-generated: { by: "openwiki/0.5.0", at: "2026-11-24T08:17:18.845Z" }
+generated: { by: "openwiki/0.5.0", at: "2026-12-09T08:19:29.296Z" }
 verified:
   - by: openwiki/0.5.0
-    at: 2026-12-07T08:19:44.984Z
+    at: 2026-12-09T08:19:29.296Z
 ---
 
 # Messages: Core Abstraction for LLM Conversations
@@ -697,17 +697,20 @@ Different LLM providers use different message formats and report refusals, reaso
 - `SystemMessage` → `{"role": "system", ...}`
 - `ToolMessage` → `{"role": "tool", "tool_call_id": "...", ...}`
 
-**Content block translation** (via `convert_to_openai_data_block`, `convert_to_openai_image_block`):
+**Outgoing content block translation** (via `convert_to_openai_data_block`, `convert_to_openai_image_block` — for requests):
 - `ImageContentBlock` with URL → `{"type": "image_url", "image_url": {"url": "..."}}`
 - `ImageContentBlock` with base64 → `{"type": "image_url", "image_url": {"url": "data:mime_type;base64,..."}}`
-- `AudioContentBlock` (input) → `{"type": "input_audio", "input_audio": {"data": "...", "format": "..."}}`
-- `FileContentBlock` → `{"type": "file", "file": {"file_id": "..." or "file_data": "data:..."}}`
-- `RefusalContentBlock` ← Extracted from message's `refusal` field in structured outputs or response.
+- `AudioContentBlock` → `{"type": "input_audio", "input_audio": {"data": "...", "format": "..."}}`
+- `FileContentBlock` with file_id → `{"type": "file", "file": {"file_id": "..."}}`
+- `FileContentBlock` with base64 → `{"type": "file", "file": {"file_data": "data:mime_type;base64,..."}}`
 
-**Reverse translation** (API response → `AIMessage`):
-- OpenAI's tool calls with `type="tool_calls"` → Parsed into `AIMessage.tool_calls` list.
-- OpenAI's `refusal` field in structured outputs → Converted to `RefusalContentBlock` in `content_blocks`.
-- Text content → `TextContentBlock`.
+**Incoming translation** (via `translate_content`/`translate_content_chunk` — API response → standard blocks):
+- OpenAI's `refusal` field (from structured outputs or responses) → `RefusalContentBlock` with optional `extras` for metadata
+- OpenAI's tool calls → Parsed into `ToolCall` blocks in `content_blocks`
+- OpenAI's text content → `TextContentBlock`
+- OpenAI's image URLs → `ImageContentBlock` with URL or base64 (data URI converted to base64)
+- OpenAI's audio input → `AudioContentBlock` with base64
+- OpenAI's file references → `FileContentBlock` with file_id or base64
 
 ### Anthropic Conversion Pattern
 

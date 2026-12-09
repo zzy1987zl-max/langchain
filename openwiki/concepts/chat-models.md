@@ -1,9 +1,13 @@
 ---
 type: "Concept"
 title: "Chat Models: Core Abstractions and Protocol"
-description: "Chat models are the fundamental abstraction for conversational AI in LangChain. This page documents the base class contract, lifecycle phases, message I/O semantics, streaming protocol, and integration boundaries."
-tags: ["chat-models", "language-models", "streaming", "tool-calling", "caching", "callbacks"]
+description: "Chat models are the fundamental abstraction for conversational AI in LangChain. This page documents the base class contract, lifecycle phases, message I/O semantics, streaming protocol with finish_reason handling, exception patterns, and integration boundaries."
+tags: ["chat-models", "language-models", "streaming", "tool-calling", "caching", "callbacks", "finish-reason", "exceptions"]
 sources:
+  - id: openwiki-source-082de992161c42ff19186b3a
+    resource: repo://libs/core/langchain_core/exceptions.py
+  - id: openwiki-source-a702d4b2162ddc17e6bee5fd
+    resource: repo://libs/core/langchain_core/language_models/_finish_reason.py
   - id: openwiki-source-c52037e7b642f7ac5a7642a8
     resource: repo://libs/core/langchain_core/language_models/chat_models.py
   - id: openwiki-source-77dc1fb726463969f9d53658
@@ -16,10 +20,10 @@ sources:
     resource: repo://libs/partners/anthropic/langchain_anthropic/chat_models.py
   - id: openwiki-source-738512768ef81ae009b097ac
     resource: repo://libs/partners/openai/langchain_openai/chat_models/base.py
-generated: { by: "openwiki/0.5.0", at: "2026-11-16T08:30:18.041Z" }
+generated: { by: "openwiki/0.5.0", at: "2026-12-09T08:19:29.296Z" }
 verified:
   - by: openwiki/0.5.0
-    at: 2026-12-07T08:19:44.984Z
+    at: 2026-12-09T08:19:29.296Z
 ---
 
 # Chat Models: Core Abstractions and Protocol
@@ -27,13 +31,16 @@ verified:
 Chat models form the core abstraction for conversational AI in LangChain, operating as **message-in, message-out** interfaces. The system consists of:
 
 - **`BaseChatModel`** (in `langchain_core.language_models.chat_models`): The abstract base class defining the contract all implementations must follow.
-- **Streaming protocol**: Two complementary modes (V1 callback-based and V2 event-based) for yielding incremental output.
+- **Streaming protocol**: Two complementary modes (V1 callback-based and V2 event-based) for yielding incremental output with comprehensive finish_reason tracking.
 - **Tool calling and structured output**: Declarative bindings that transform models into function-calling and structured-response systems.
 - **Lifecycle and management**: Caching, rate limiting, callback dispatch, and message normalization woven throughout.
+- **Exception patterns**: Standardized exception types including `ModelRefusalError` for model refusals and `IncompleteStreamError` for truncated streams.
 
 ## BaseChatModel: The Core Contract
 
-**`BaseChatModel`** is an abstract base class extending both `BaseLanguageModel` and `Runnable`. Every chat model implementation must inherit from it and fulfill a minimal contract:
+**`BaseChatModel`** is an abstract base class extending both `BaseLanguageModel` and `Runnable`, accepting `LanguageModelInput` (string, list of messages, or `PromptValue`) and producing `AIMessage` output, enabling composition in chains and workflows.
+
+Every chat model implementation must inherit from it and fulfill a minimal contract:
 
 ### Required Overrides
 
@@ -80,7 +87,7 @@ Generated `AIMessage` objects carry:
 - **`content`**: String (most common) or list of content blocks (multimodal: text, images, audio, tool calls).
 - **`tool_calls`**: List of `ToolCall` objects (id, name, args dict, type="tool_call") if the model performed tool use.
 - **`additional_kwargs`**: Provider-specific fields (e.g., refusal, full tool_calls array, Anthropic-specific fields).
-- **`response_metadata`**: Response headers, token usage, model name, finish reason, logprobs—parsed from the API response.
+- **`response_metadata`**: Response headers, token usage, model name, finish reason, logprobs—parsed from the API response. Includes `finish_reason` (raw provider value) and `normalized_finish_reason` (standardized across providers).
 - **`usage_metadata`**: Normalized `UsageMetadata` with `input_tokens`, `output_tokens`, `total_tokens`, and optional cost breakdown (`cache_read_tokens`, `cache_creation_tokens`).
 - **`id`**: Unique message identifier (typically `"lc-<run_id>-<index>"` for tracing).
 
@@ -88,6 +95,16 @@ The **`output_version`** field controls content storage:
 
 - `None` / `"v0"` (default): Provider-specific format in `content`; `content_blocks` property lazily parses into standard format.
 - `"v1"`: Standard format written to `content` directly; `content_blocks` and `content` equivalent.
+
+### Finish Reason Handling
+
+Providers set finish fields on `response_metadata`:
+
+- **`finish_reason`**: Raw provider value (e.g., "stop", "length", "content_filter", "tool_calls", "refusal").
+- **`normalized_finish_reason`**: Provider-agnostic standardization applied by `_finish_fields()` and provider-specific helpers (e.g., OpenAI's `_chat_finish_reason_fields()`). Common values: "stop", "length", "content_filter", "tool_call", "refusal", "other".
+- **`finish_state`**: Provider-specific additional state (not all providers set this).
+
+The normalization process is context-aware: when a model refuses, the normalized finish reason becomes "refusal"; when a tool is called but the finish_reason is "stop" (forced by tool_choice), it becomes "tool_call".
 
 ### Provider-Specific Message Conversion
 
@@ -133,6 +150,16 @@ Flow:
 - `"tool_calling"`: Use non-streaming only when `tools` keyword is passed.
 - `False` (default): Use streaming if available and requested.
 
+### Finish Signal Validation
+
+The `require_finish_signal` field controls end-of-stream validation:
+
+- **`True`**: Raise `IncompleteStreamError` when a stream ends without any chunk carrying `finish_reason`, `normalized_finish_reason`, or `finish_state` in response metadata. Use only for models that always send a finish signal; otherwise every stream raises.
+- **`False`**: Never validate; allow incomplete streams. Use for servers that don't send finish signals (e.g., some OpenAI-compatible endpoints).
+- **`None` (Default)**: Delegate to the integration's default. Provider integrations set this per their API guarantees.
+
+When validation fails, `IncompleteStreamError` is raised with the partial `AIMessage` assembled from chunks received before the stream ended, allowing callers to retry or handle gracefully.
+
 ## Tool Calling Integration
 
 ### Binding and Schema Conversion
@@ -171,6 +198,80 @@ Provider-specific metadata in `additional_kwargs` carries full tool schemas (Ope
 
 Supports Pydantic models, TypedDict classes, JSON schema dicts, and OpenAI function schema dicts.
 
+**Refusal Handling**: When a model refuses to produce structured output, `ModelRefusalError` is raised (or returned in `parsing_error` if `include_raw=True`). This enables consistent refusal handling across providers instead of treating refusals as parsing errors.
+
+## Exception Patterns
+
+### ModelRefusalError
+
+Raised when a model explicitly declines to produce the requested output. Unlike HTTP errors from the provider (which map to `ModelAPIError`, `ModelRateLimitError`, etc.), refusals arrive as successful responses with a refusal marker (OpenAI's `refusal` field, Anthropic's `stop_reason="refusal"`).
+
+```python
+class ModelRefusalError(ModelError):
+    """Exception raised when a model declines to produce the requested output."""
+    
+    def __init__(
+        self,
+        message: str = "Model refused to produce the requested output",
+        *,
+        raw_message: BaseMessage | None = None,
+    ) -> None:
+        """Create a `ModelRefusalError`.
+        
+        Args:
+            message: Error message, optionally including refusal category and text.
+            raw_message: The model response that contained the refusal, with
+                `content_blocks` holding the refusal block.
+        """
+    
+    @classmethod
+    def from_refusal(
+        cls, refusal: RefusalContentBlock, *, raw_message: BaseMessage
+    ) -> ModelRefusalError:
+        """Create from a standard refusal content block."""
+```
+
+Callers typically encounter this in:
+- `with_structured_output(include_raw=False)` paths, where refusals become exceptions.
+- Custom parsing logic that detects refusals and raises this exception.
+- Integration-specific handlers that classify refusals (e.g., policy violations, explicit opt-outs).
+
+Retrying the same request is unlikely to succeed; applications should log and report the refusal.
+
+### IncompleteStreamError
+
+Raised when a streamed response ends without sending a finish signal (finish_reason, normalized_finish_reason, or finish_state). This can happen when:
+- A connection drops mid-stream.
+- A provider-specific timeout occurs.
+- A proxy or intermediary closes the connection early.
+
+```python
+class IncompleteStreamError(ModelError):
+    """Exception raised when a streamed response ends without a finish signal."""
+    
+    is_retryable = True
+    
+    def __init__(
+        self,
+        message: str = "Stream ended without a finish signal",
+        *,
+        raw_message: BaseMessage | None = None,
+    ) -> None:
+        """Create an `IncompleteStreamError`.
+        
+        Args:
+            message: Error message, typically including model name and guidance.
+            raw_message: The partial `AIMessage` assembled from chunks
+                received before the stream ended, if any.
+        """
+```
+
+Triggered when:
+- `require_finish_signal=True` on the model (or the provider integration sets it by default).
+- A streaming call completes without detecting any finish signal in response metadata.
+
+The exception includes the partial message assembled before the stream closed, allowing callers to decide whether to retry, log, or use the partial result. Retrying the same request may succeed if the stream closure was transient.
+
 ## Caching and Generation Lifecycle
 
 ### Cache Lookup and Hit Handling
@@ -197,6 +298,7 @@ After `_generate`, response metadata is augmented:
 - **Gateway metadata** (if routed through LangSmith) is parsed from headers and attached to `generation_info`.
 - **Token details** (`InputTokenDetails`, `OutputTokenDetails`) are extracted and normalized into `UsageMetadata`.
 - **Per-generation message IDs** are assigned if missing (format: `"lc-<run_id>-<index>"`).
+- **Finish reason fields** are normalized and updated via context-aware corrections (refusal detection, tool_call detection).
 
 ## Multi-Batch Generation
 
@@ -236,7 +338,7 @@ Model calls fire callback lifecycle events in order:
 2. **`on_llm_new_token(content, chunk=chunk)`** (V1 streaming): Fired per chunk during `stream()`/`astream()`.
 3. **`on_stream_event(event)`** (V2 streaming): Fired per protocol event during v2 event generation.
 4. **`on_llm_end(llm_result)`**: Fired after generation with final `LLMResult`.
-5. **`on_llm_error(exception, response)`**: Fired on generation failure with partial `LLMResult` and error details.
+5. **`on_llm_error(exception, response)`**: Fired on generation failure with partial `LLMResult` and error details. Includes `ModelRefusalError` and `IncompleteStreamError` exceptions.
 
 Callback configuration is set via the `config` parameter (e.g., `config={"callbacks": handler_list}`) and inherited through chains.
 
@@ -300,4 +402,4 @@ The main entrypoints into a chat model's lifecycle are:
 | `bind_tools(tools)` | → provider-specific `bind_tools()` | Tool binding; returns wrapped `Runnable`. |
 | `with_structured_output(schema)` | → `bind_tools([schema], tool_choice="any")` → `JsonOutputToolsParser` | Structured output; returns parser-wrapped model. |
 
-All paths converge on `_generate_with_cache()` (or async equivalents), which orchestrates cache lookup, rate limiting, v2 event dispatch, and message decoration before returning the result.
+All paths converge on `_generate_with_cache()` (or async equivalents), which orchestrates cache lookup, rate limiting, v2 event dispatch, finish reason handling, and message decoration before returning the result.
